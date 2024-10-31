@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dhxvlq6n04sbh"]
+
+[ext_resource type="Script" path="res://bullet.gd" id="1_6ce0f"]
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="2_k7p6v"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fxlxk"]
+radius = 5.0
+height = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm3sm"]
+atlas = ExtResource("2_k7p6v")
+region = Rect2(68, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_701gd"]
+atlas = ExtResource("2_k7p6v")
+region = Rect2(85, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pt4o"]
+atlas = ExtResource("2_k7p6v")
+region = Rect2(102, 152, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r6mfc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm3sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_701gd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pt4o")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Bullet" type="Area2D"]
+position = Vector2(-77, 783)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_6ce0f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_fxlxk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_r6mfc")
+frame_progress = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

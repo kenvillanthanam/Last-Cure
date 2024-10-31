@@ -1,0 +1,41 @@
+extends Sprite2D
+
+@export var bulletScene = preload("res://bullet.tscn")
+@export var mainNode : Node2D
+
+var shooting = false
+var fire_rate: float = 0.5
+var next_time_to_fire : float = 0.0
+var burst = 0
+var burstInterval = 0.0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	self.look_at(get_global_mouse_position())
+	if !shooting and Time.get_unix_time_from_system() >= next_time_to_fire:
+		shooting = true
+		next_time_to_fire = Time.get_unix_time_from_system() + (1.0/fire_rate)
+	if shooting:
+		if burstInterval > 0.1:
+			shoot()
+			burst += 1
+			burstInterval = 0.0
+		else:
+			burstInterval += delta
+	if burst > 6:
+		shooting = false
+		burst = 0
+	pass
+	pass
+
+func shoot():
+	var bullet = bulletScene.instantiate()
+	bullet.global_position = GameData.PlayerPosition
+	bullet.bullet_direction = (global_position - get_global_mouse_position()).normalized()
+	mainNode.add_child(bullet)
+	pass

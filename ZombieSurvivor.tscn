@@ -1,0 +1,229 @@
+[gd_scene load_steps=14 format=3 uid="uid://dw6o1orut5dal"]
+
+[ext_resource type="Script" path="res://game_logic.gd" id="1_4e4pm"]
+[ext_resource type="Script" path="res://survivor.gd" id="1_yfnwl"]
+[ext_resource type="PackedScene" uid="uid://qwd2c7sj18s" path="res://zombie#01.tscn" id="4_dimjs"]
+[ext_resource type="Script" path="res://sprite_2d.gd" id="4_gmb1l"]
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="4_n61t3"]
+[ext_resource type="Script" path="res://animated_sprite_2d.gd" id="4_ul3lc"]
+[ext_resource type="PackedScene" uid="uid://dhxvlq6n04sbh" path="res://bullet.tscn" id="5_ehsqx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swmft"]
+size = Vector2(35, 43.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erqx"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(510, 209, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt34a"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(527, 209, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6ioy"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(493, 190, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jm2e0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8erqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt34a")
+}],
+"loop": false,
+"name": &"Move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6ioy")
+}],
+"loop": false,
+"name": &"Stop",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35hi8"]
+size = Vector2(99.2192, 27.1649)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.592686, 0.494431, 0.385209, 1)
+
+[node name="GameLogic" type="Node" parent="."]
+script = ExtResource("1_4e4pm")
+
+[node name="Survivor" type="CharacterBody2D" parent="GameLogic"]
+position = Vector2(577, 326)
+collision_mask = 2
+script = ExtResource("1_yfnwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameLogic/Survivor"]
+position = Vector2(0.5, 0.75)
+shape = SubResource("RectangleShape2D_swmft")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameLogic/Survivor"]
+z_index = 2
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_jm2e0")
+animation = &"Stop"
+script = ExtResource("4_ul3lc")
+
+[node name="Weapon" type="Sprite2D" parent="GameLogic/Survivor/AnimatedSprite2D" node_paths=PackedStringArray("mainNode")]
+z_index = 3
+texture_filter = 1
+position = Vector2(5.59999, 2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(16, 132, 18, 18)
+script = ExtResource("4_gmb1l")
+mainNode = NodePath("../../../..")
+
+[node name="Camera2D" type="Camera2D" parent="GameLogic/Survivor"]
+
+[node name="Zombie#01" parent="GameLogic" instance=ExtResource("4_dimjs")]
+position = Vector2(1061, 522)
+
+[node name="Bullet" parent="GameLogic" groups=["bullet"] instance=ExtResource("5_ehsqx")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(108, 271)
+rotation = 0.47822
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-339, -107)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-199, 144)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(305.027, 129.987, 34.8948, 39)
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-14, -67)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(630.369, 244.422, 32.329, 21.0395)
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-52, -264)
+scale = Vector2(4, 3.26368)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(239.211, 55.78, 94.701, 56.4474)
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-164, -127)
+scale = Vector2(3, 2.82)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-339, -107)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
+
+[node name="Sprite2D8" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(73, -124)
+scale = Vector2(3, 2.82)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
+
+[node name="Sprite2D9" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(835, 335)
+scale = Vector2(2, 1.88)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+
+[node name="Sprite2D12" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(656, 392)
+scale = Vector2(2, 1.88)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+
+[node name="Sprite2D13" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(773, 347)
+scale = Vector2(2, 1.88)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+
+[node name="Sprite2D14" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(722, 407)
+scale = Vector2(2, 1.88)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Sprite2D10" type="Sprite2D" parent="Area2D"]
+texture_filter = 1
+position = Vector2(805, 340)
+scale = Vector2(2, 1.88)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(804, 340)
+rotation = -0.120428
+shape = SubResource("RectangleShape2D_35hi8")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(-123, 98)
+
+[node name="Sprite2D10" type="Sprite2D" parent="Area2D2"]
+texture_filter = 1
+position = Vector2(811, 300)
+scale = Vector2(2, 1.88)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(813.584, 300.427)
+rotation = 0.118682
+shape = SubResource("RectangleShape2D_35hi8")
