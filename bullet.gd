@@ -4,6 +4,7 @@ extends Area2D
 const SPEED = 500.0
 var bullet_direction : Vector2
 var die_time = 10.0
+var damage = 5.0
 
 
 func _ready() -> void:
@@ -16,9 +17,11 @@ func _process(delta: float) -> void:
 		self.queue_free()
 	
 
-
-func _on_body_entered(body: Node2D) -> void:
-	if body.name!="Survivor":
+# Som starter code, very simple damage checking and freeing. 
+func _on_body_entered(body: Node2D) -> void:  
+	if body.name!="Survivor" && body.has_method("damage"):
+		body.damage(damage)
 		self.queue_free()
-		body.queue_free()
+	elif body.name != "Survivor":
+		self.queue_free()
 	

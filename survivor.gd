@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 100.0
+var health = 100.0
 
 
 
@@ -29,3 +30,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 	move_and_slide()
+
+# Survivor health system. Removes preset health amount from health var. 
+func damage(damage: int) -> void:
+	health -= damage
+	if health <= 0:
+		self.queue_free()

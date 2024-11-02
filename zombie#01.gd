@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 var run_speed = 50.0
+var health = 30.0
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("default")
@@ -18,3 +19,9 @@ func _physics_process(delta):
 		if collision.get_collider():
 			if collision.get_collider().name=="Survivor":
 				queue_free()
+
+# Survivor health system. Removes preset health amount from health var. 
+func damage(damage: int) -> void:
+	health -= damage
+	if health <= 0:
+		self.queue_free()

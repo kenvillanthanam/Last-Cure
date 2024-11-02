@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 			burstInterval = 0.0
 		else:
 			burstInterval += delta
-	if burst > 6:
+	if burst > 2:
 		shooting = false
 		burst = 0
 	pass
