@@ -10,17 +10,15 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# these lines of code take the already creadted button in the onready's and then connect them to a specific action from the node tab
 	start_button.button_down.connect(on_start_down)
 	end_button.button_down.connect(on_quit_down)
 
 
 func on_start_down() -> void:
+	# if the button is pressed, we change the scene to the mani game scene. 
 	get_tree().change_scene_to_packed(start_state)
 
 func on_quit_down() -> void:
+	# if the button is pressed, quit the game. 
 	get_tree().quit()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
