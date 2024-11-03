@@ -3,7 +3,7 @@ extends Node
 var newZombie = PackedScene
 
 var next_time_to_spawn_ast : float = 0.0
-var spawn_rate : float = 5.0
+var spawn_rate : float = 2.3  # CHANGED FROM 5.0 TO 2.3 FOR TESTING
 
 
 # Called when the node enters the scene tree for the first time.
