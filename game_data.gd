@@ -1,6 +1,7 @@
 extends Node
 var PlayerPosition : Vector2
 var PlayerHealth = 100.0
+var PlayerDeath = false
 
 
 # Called when the node enters the scene tree for the first time.

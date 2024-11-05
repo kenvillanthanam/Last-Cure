@@ -4,6 +4,9 @@ extends CharacterBody2D
 const SPEED = 100.0
 
 
+
+@onready var end_state = preload("res://game_over_menu.tscn") as PackedScene
+
 func _ready() -> void:
 	GameData.PlayerHealth = 100.0
 
@@ -33,10 +36,17 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 # Survivor health system. Removes preset health amount from health var. 
-func takedamage(damage: int) -> void:
+func damage(damage: int) -> void:
 	GameData.PlayerHealth = GameData.PlayerHealth - damage
-	
+	if GameData.PlayerHealth <= 0:
+		GameData.PlayerDeath = true
+		death_state()
+		self.queue_free()
 
 func Zombie_damage() -> void:
-	print("zombie damaged player")
-	takedamage(20)
+	damage(25)
+
+func death_state() -> void:
+	if GameData.PlayerDeath:
+		get_tree().change_scene_to_packed(end_state)
+	
