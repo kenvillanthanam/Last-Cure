@@ -13,6 +13,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	# check the player health
+	if GameData.PlayerHealth <= 0:
+		GameData.PlayerHealth = 100.0
+		get_tree().change_scene_to_file("res://main_menu.tscn")
+	# spawn zombie
 	if Time.get_unix_time_from_system() >= next_time_to_spawn_ast:
 		spawnZombie()
 		next_time_to_spawn_ast = Time.get_unix_time_from_system() + (1.0/spawn_rate)

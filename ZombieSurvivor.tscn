@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://dw6o1orut5dal"]
+[gd_scene load_steps=15 format=3 uid="uid://dw6o1orut5dal"]
 
 [ext_resource type="Script" path="res://game_logic.gd" id="1_4e4pm"]
+[ext_resource type="Script" path="res://health_bar.gd" id="1_pxlkt"]
 [ext_resource type="Script" path="res://survivor.gd" id="1_yfnwl"]
 [ext_resource type="PackedScene" uid="uid://qwd2c7sj18s" path="res://zombie#01.tscn" id="4_dimjs"]
 [ext_resource type="Script" path="res://sprite_2d.gd" id="4_gmb1l"]
@@ -61,6 +62,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.592686, 0.494431, 0.385209, 1)
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
+offset_right = 156.0
+offset_bottom = 27.0
+value = 100.0
+script = ExtResource("1_pxlkt")
 
 [node name="GameLogic" type="Node" parent="."]
 script = ExtResource("1_4e4pm")

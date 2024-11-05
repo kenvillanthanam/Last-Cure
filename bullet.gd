@@ -19,8 +19,8 @@ func _process(delta: float) -> void:
 
 # Som starter code, very simple damage checking and freeing. 
 func _on_body_entered(body: Node2D) -> void:  
-	if body.name!="Survivor" && body.has_method("damage"):
-		body.damage(damage)
+	if body.name!="Survivor" && body.has_method("takedamage"):
+		body.takedamage(damage)
 		self.queue_free()
 	elif body.name != "Survivor":
 		self.queue_free()
