@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dw6o1orut5dal"]
+[gd_scene load_steps=13 format=3 uid="uid://dw6o1orut5dal"]
 
 [ext_resource type="Script" path="res://game_logic.gd" id="1_4e4pm"]
 [ext_resource type="Script" path="res://health_bar.gd" id="1_pxlkt"]
@@ -8,9 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="4_n61t3"]
 [ext_resource type="Script" path="res://animated_sprite_2d.gd" id="4_ul3lc"]
 [ext_resource type="PackedScene" uid="uid://dhxvlq6n04sbh" path="res://bullet.tscn" id="5_ehsqx"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_swmft"]
-size = Vector2(35, 43.5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8erqx"]
 atlas = ExtResource("4_n61t3")
@@ -46,15 +43,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_35hi8"]
-size = Vector2(99.2192, 27.1649)
-
 [node name="Node2D" type="Node2D"]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="BackGround_UI" type="CanvasLayer" parent="."]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="BackGround_UI"]
 z_index = -2
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,7 +57,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.592686, 0.494431, 0.385209, 1)
 
-[node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
+[node name="CanvasLayer" type="CanvasLayer" parent="BackGround_UI"]
+
+[node name="HealthBar" type="ProgressBar" parent="BackGround_UI/CanvasLayer"]
 offset_right = 156.0
 offset_bottom = 27.0
 value = 100.0
@@ -77,13 +73,13 @@ position = Vector2(577, 326)
 collision_mask = 2
 script = ExtResource("1_yfnwl")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GameLogic/Survivor"]
-position = Vector2(0.5, 0.75)
-shape = SubResource("RectangleShape2D_swmft")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GameLogic/Survivor"]
+polygon = PackedVector2Array(-4, -18, 4, -18, 9, -13, 9, -6, 16, -1, 16, 7, 10, 7, 11, 15, 6, 16, 4, 12, -5, 13, -8, 18, -10, 18, -10, 6, -16, 6, -16, -1, -8, -7, -8, -13)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameLogic/Survivor"]
 z_index = 2
 texture_filter = 1
+position = Vector2(0, 1)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_jm2e0")
 animation = &"Stop"
@@ -107,72 +103,23 @@ position = Vector2(1061, 522)
 
 [node name="Bullet" parent="GameLogic" groups=["bullet"] instance=ExtResource("5_ehsqx")]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="SAFEHOUSE" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(108, 271)
-rotation = 0.47822
-scale = Vector2(4, 3.76)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
-
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-339, -107)
-scale = Vector2(4, 3.76)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
-
-[node name="Sprite2D3" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-199, 144)
-scale = Vector2(4, 3.76)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(305.027, 129.987, 34.8948, 39)
-
-[node name="Sprite2D4" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-14, -67)
-scale = Vector2(4, 3.76)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(630.369, 244.422, 32.329, 21.0395)
-
-[node name="Sprite2D5" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-52, -264)
+position = Vector2(-59, -354)
 scale = Vector2(4, 3.26368)
 texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(239.211, 55.78, 94.701, 56.4474)
 
-[node name="Sprite2D6" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-164, -127)
-scale = Vector2(3, 2.82)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
+[node name="All_Collision_Objects" type="StaticBody2D" parent="."]
+light_mask = 3
+visibility_layer = 3
+collision_layer = 3
 
-[node name="Sprite2D7" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-339, -107)
-scale = Vector2(4, 3.76)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
+[node name="Barrier1" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(822, 323, 850, 323, 850, 348, 846, 348, 846, 342, 824, 342, 824, 348, 820, 348, 820, 323)
 
-[node name="Sprite2D8" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(73, -124)
-scale = Vector2(3, 2.82)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
-
-[node name="Sprite2D9" type="Sprite2D" parent="."]
+[node name="Barrier1" type="Sprite2D" parent="All_Collision_Objects/Barrier1"]
 texture_filter = 1
 position = Vector2(835, 335)
 scale = Vector2(2, 1.88)
@@ -180,7 +127,10 @@ texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
 
-[node name="Sprite2D12" type="Sprite2D" parent="."]
+[node name="Barrier2" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(641, 380, 671, 380, 671, 405, 667, 405, 667, 399, 645, 399, 645, 405, 641, 405)
+
+[node name="Barrier2" type="Sprite2D" parent="All_Collision_Objects/Barrier2"]
 texture_filter = 1
 position = Vector2(656, 392)
 scale = Vector2(2, 1.88)
@@ -188,7 +138,10 @@ texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
 
-[node name="Sprite2D13" type="Sprite2D" parent="."]
+[node name="Barrier3" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(788, 335, 788, 360, 784, 360, 784, 354, 762, 354, 762, 359, 758, 359, 758, 335)
+
+[node name="Barrier3" type="Sprite2D" parent="All_Collision_Objects/Barrier3"]
 texture_filter = 1
 position = Vector2(773, 347)
 scale = Vector2(2, 1.88)
@@ -196,7 +149,10 @@ texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
 
-[node name="Sprite2D14" type="Sprite2D" parent="."]
+[node name="Barrier4" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(708, 396, 737, 396, 737, 420, 733, 420, 733, 414, 711, 414, 711, 420, 707, 420)
+
+[node name="Barrier4" type="Sprite2D" parent="All_Collision_Objects/Barrier4"]
 texture_filter = 1
 position = Vector2(722, 407)
 scale = Vector2(2, 1.88)
@@ -204,33 +160,82 @@ texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Truck1" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(265, 304, 259, 315, 270, 349, 281, 356, 376, 329, 380, 321, 363, 278, 334, 287, 324, 283, 300, 289, 294, 299)
 
-[node name="Sprite2D10" type="Sprite2D" parent="Area2D"]
+[node name="Truck1" type="Sprite2D" parent="All_Collision_Objects/Truck1"]
 texture_filter = 1
-position = Vector2(805, 340)
-scale = Vector2(2, 1.88)
+position = Vector2(321, 317)
+rotation = 0.47822
+scale = Vector2(4, 3.76)
 texture = ExtResource("4_n61t3")
 region_enabled = true
-region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(804, 340)
-rotation = -0.120428
-shape = SubResource("RectangleShape2D_35hi8")
+[node name="Truck2" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(-155, 182, -190, 214, -192, 221, -117, 291, -110, 291, -81, 264, -80, 253, -114, 222, -113, 210, -130, 194, -142, 194)
 
-[node name="Area2D2" type="Area2D" parent="."]
-position = Vector2(-123, 98)
-
-[node name="Sprite2D10" type="Sprite2D" parent="Area2D2"]
+[node name="Truck2" type="Sprite2D" parent="All_Collision_Objects/Truck2"]
 texture_filter = 1
-position = Vector2(811, 300)
-scale = Vector2(2, 1.88)
+position = Vector2(-134, 233)
+scale = Vector2(4, 3.76)
 texture = ExtResource("4_n61t3")
 region_enabled = true
-region_rect = Rect2(169.272, 75.3589, 17.2608, 18.6603)
+region_rect = Rect2(305.027, 129.987, 34.8948, 39)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
-position = Vector2(813.584, 300.427)
-rotation = 0.118682
-shape = SubResource("RectangleShape2D_35hi8")
+[node name="Truck3" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(-398, 1, -397, 14, -371, 38, -360, 39, -287, -28, -322, -67, -347, -44, -356, -43, -373, -28, -372, -19)
+
+[node name="Truck3" type="Sprite2D" parent="All_Collision_Objects/Truck3"]
+texture_filter = 1
+position = Vector2(-342, -13)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
+
+[node name="Truck4" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(295, -161, 330, -130, 330, -121, 260, -54, 247, -54, 221, -81, 220, -92, 245, -113, 245, -122, 261, -138, 272, -138)
+
+[node name="Truck4" type="Sprite2D" parent="All_Collision_Objects/Truck4"]
+texture_filter = 1
+position = Vector2(276, -107)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(273.211, 171.553, 31.8158, 33.8685)
+
+[node name="BrokenCar" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+z_index = 1
+z_as_relative = false
+polygon = PackedVector2Array(-98, 47, -90, 47, -88, 50, -77, 53, -69, 49, -53, 49, -51, 53, 19, 53, 18, 19, -6, 0, -14, 0, -19, -4, -41, -4, -47, -9, -67, -9, -79, 5, -88, -4, -93, -4, -97, 1)
+
+[node name="BrokenCar" type="Sprite2D" parent="All_Collision_Objects/BrokenCar"]
+texture_filter = 1
+position = Vector2(-36, 26)
+scale = Vector2(4, 3.76)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(630.369, 244.422, 32.329, 21.0395)
+
+[node name="GasPump1" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(-181, -161, -149, -161, -149, -114, -142, -114, -142, -89, -186, -89, -186, -114, -182, -114)
+
+[node name="GasPump1" type="Sprite2D" parent="All_Collision_Objects/GasPump1"]
+texture_filter = 1
+position = Vector2(-164, -127)
+scale = Vector2(3, 2.82)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
+
+[node name="GasPump2" type="CollisionPolygon2D" parent="All_Collision_Objects"]
+polygon = PackedVector2Array(56, -158, 88, -158, 88, -112, 95, -111, 95, -86, 51, -85, 51, -110, 55, -110)
+
+[node name="GasPump2" type="Sprite2D" parent="All_Collision_Objects/GasPump2"]
+texture_filter = 1
+position = Vector2(73, -124)
+scale = Vector2(3, 2.82)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
