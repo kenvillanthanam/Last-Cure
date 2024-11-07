@@ -57,9 +57,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.592686, 0.494431, 0.385209, 1)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="BackGround_UI"]
+[node name="HealthBar" type="CanvasLayer" parent="BackGround_UI"]
 
-[node name="HealthBar" type="ProgressBar" parent="BackGround_UI/CanvasLayer"]
+[node name="HealthBar" type="ProgressBar" parent="BackGround_UI/HealthBar"]
 offset_right = 156.0
 offset_bottom = 27.0
 value = 100.0
