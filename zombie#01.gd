@@ -28,4 +28,5 @@ func _physics_process(delta):
 func takedamage(damage: int) -> void:
 	self.health -= damage
 	if health <= 0:
+		GameData.Score += 50
 		self.queue_free()

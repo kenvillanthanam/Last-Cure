@@ -1,8 +1,9 @@
-[gd_scene load_steps=14 format=3 uid="uid://dw6o1orut5dal"]
+[gd_scene load_steps=15 format=3 uid="uid://dw6o1orut5dal"]
 
 [ext_resource type="Script" path="res://game_logic.gd" id="1_4e4pm"]
 [ext_resource type="Script" path="res://health_bar.gd" id="1_pxlkt"]
 [ext_resource type="Script" path="res://survivor.gd" id="1_yfnwl"]
+[ext_resource type="Script" path="res://label.gd" id="2_llxyv"]
 [ext_resource type="PackedScene" uid="uid://qwd2c7sj18s" path="res://zombie#01.tscn" id="4_dimjs"]
 [ext_resource type="Script" path="res://sprite_2d.gd" id="4_gmb1l"]
 [ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="4_n61t3"]
@@ -66,6 +67,14 @@ offset_bottom = 27.0
 value = 100.0
 script = ExtResource("1_pxlkt")
 
+[node name="Label" type="Label" parent="BackGround_UI"]
+offset_left = 1031.0
+offset_top = 4.0
+offset_right = 1148.0
+offset_bottom = 27.0
+text = "Score:"
+script = ExtResource("2_llxyv")
+
 [node name="GameLogic" type="Node" parent="."]
 script = ExtResource("1_4e4pm")
 
@@ -75,7 +84,7 @@ collision_mask = 2
 script = ExtResource("1_yfnwl")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GameLogic/Survivor"]
-polygon = PackedVector2Array(-4, -18, 4, -18, 9, -13, 9, -6, 16, -1, 16, 7, 10, 7, 11, 15, 6, 16, 4, 12, -5, 13, -8, 18, -10, 18, -10, 6, -16, 6, -16, -1, -8, -7, -8, -13)
+polygon = PackedVector2Array(-4, -18, 4, -18, 9, -13, 9, -6, 16, -1, 16, 7, 12, 9, 12, 21, 8, 21, 4, 16, -4, 16, -8, 20, -12, 20, -12, 8, -17, 8, -16, -1, -8, -7, -8, -13)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameLogic/Survivor"]
 z_index = 2
