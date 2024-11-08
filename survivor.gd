@@ -6,6 +6,7 @@ const SPEED = 100.0
 
 
 @onready var end_state = preload("res://game_over_menu.tscn") as PackedScene
+@onready var shop_menu = preload("res://safe_house_menu.tscn") as PackedScene
 
 func _ready() -> void:
 	GameData.PlayerHealth = 100.0
@@ -44,9 +45,10 @@ func damage(damage: int) -> void:
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(25)
+	damage(100)
 
 func death_state() -> void:
 	if GameData.PlayerDeath:
 		get_tree().change_scene_to_packed(end_state)
 	
+

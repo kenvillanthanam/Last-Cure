@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3 uid="uid://bobnxfm8fd7j0"]
+
+[ext_resource type="Script" path="res://safe_house_menu.gd" id="1_82m0n"]
+
+[sub_resource type="SystemFont" id="SystemFont_s5kpj"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[node name="SafeHouseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_82m0n")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.611515, 0.424514, 0.208172, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer"]
+layout_mode = 2
+
+[node name="Seperator" type="Control" parent="ColorRect/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_s5kpj")
+theme_override_font_sizes/font_size = 40
+text = "SAFEHOUSE MENU
+"
+horizontal_alignment = 1
+
+[node name="Options1-3" type="HBoxContainer" parent="ColorRect/MarginContainer"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/Options1-3"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Seperator" type="Control" parent="ColorRect/MarginContainer/Options1-3/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ColorRect/MarginContainer/Options1-3/VBoxContainer"]
+layout_mode = 2
+text = "OPTION 1 TBD
+"
+
+[node name="Button2" type="Button" parent="ColorRect/MarginContainer/Options1-3/VBoxContainer"]
+layout_mode = 2
+text = "OPTION 2 TBD
+"
+
+[node name="Button3" type="Button" parent="ColorRect/MarginContainer/Options1-3/VBoxContainer"]
+layout_mode = 2
+text = "OPTION 3 TBD
+"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/MarginContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Seperator" type="Control" parent="ColorRect/MarginContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ColorRect/MarginContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+text = "OPTION 4 TBD
+"
+
+[node name="Button2" type="Button" parent="ColorRect/MarginContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+text = "OPTION 5 TBD
+"
+
+[node name="Button3" type="Button" parent="ColorRect/MarginContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+text = "OPTION 6 TBD
+"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dw6o1orut5dal"]
+[gd_scene load_steps=14 format=3 uid="uid://dw6o1orut5dal"]
 
 [ext_resource type="Script" path="res://game_logic.gd" id="1_4e4pm"]
 [ext_resource type="Script" path="res://health_bar.gd" id="1_pxlkt"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="4_n61t3"]
 [ext_resource type="Script" path="res://animated_sprite_2d.gd" id="4_ul3lc"]
 [ext_resource type="PackedScene" uid="uid://dhxvlq6n04sbh" path="res://bullet.tscn" id="5_ehsqx"]
+[ext_resource type="Script" path="res://safehouse.gd" id="9_3bd2h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8erqx"]
 atlas = ExtResource("4_n61t3")
@@ -68,7 +69,7 @@ script = ExtResource("1_pxlkt")
 [node name="GameLogic" type="Node" parent="."]
 script = ExtResource("1_4e4pm")
 
-[node name="Survivor" type="CharacterBody2D" parent="GameLogic"]
+[node name="Survivor" type="CharacterBody2D" parent="GameLogic" groups=["player"]]
 position = Vector2(577, 326)
 collision_mask = 2
 script = ExtResource("1_yfnwl")
@@ -102,14 +103,6 @@ mainNode = NodePath("../../../..")
 position = Vector2(1061, 522)
 
 [node name="Bullet" parent="GameLogic" groups=["bullet"] instance=ExtResource("5_ehsqx")]
-
-[node name="SAFEHOUSE" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(-59, -354)
-scale = Vector2(4, 3.26368)
-texture = ExtResource("4_n61t3")
-region_enabled = true
-region_rect = Rect2(239.211, 55.78, 94.701, 56.4474)
 
 [node name="All_Collision_Objects" type="StaticBody2D" parent="."]
 light_mask = 3
@@ -239,3 +232,28 @@ scale = Vector2(3, 2.82)
 texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(272.596, 25.3971, 15.3947, 28.9235)
+
+[node name="Safehouse" type="StaticBody2D" parent="."]
+collision_layer = 3
+script = ExtResource("9_3bd2h")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Safehouse"]
+polygon = PackedVector2Array(-243, -425, -244, -351, -224, -351, -224, -335, -220, -335, -220, -278, 88, -275, 89, -298, 103, -299, 103, -359, 117, -359, 118, -440, -143, -440, -144, -425)
+
+[node name="SafeHouseCollisionArea" type="Area2D" parent="Safehouse"]
+position = Vector2(0, 1)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Safehouse/SafeHouseCollisionArea"]
+polygon = PackedVector2Array(-242, -422, -242, -350, -222, -350, -223, -334, -215, -334, -217, -278, -123, -278, -123, -272, 91, -272, 91, -298, 105, -298, 105, -359, 119, -359, 118, -438, -141, -439, -141, -424)
+
+[node name="SAFEHOUSE_SPRITE" type="Sprite2D" parent="Safehouse/SafeHouseCollisionArea/CollisionPolygon2D"]
+texture_filter = 1
+position = Vector2(-61, -357)
+scale = Vector2(4, 3.26368)
+texture = ExtResource("4_n61t3")
+region_enabled = true
+region_rect = Rect2(239.211, 55.78, 94.701, 56.4474)
+
+[connection signal="body_entered" from="Safehouse/SafeHouseCollisionArea" to="Safehouse" method="_on_safe_house_collision_area_body_entered"]
