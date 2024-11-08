@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 var run_speed = 50.0
-var health = 5.0 # change this value to determine how much health a zombie has. 
+var health = 30 # change this value to determine how much health a zombie has. 
 var damage_giving = false
 
 func _ready() -> void:

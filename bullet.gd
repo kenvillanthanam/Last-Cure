@@ -4,7 +4,7 @@ extends Area2D
 const SPEED = 500.0
 var bullet_direction : Vector2
 var die_time = 10.0
-var damage = 5.0 # change this value to determine how much damage the bullets deal. 
+var damage = 10 # change this value to determine how much damage the bullets deal. 
 
 
 func _ready() -> void:

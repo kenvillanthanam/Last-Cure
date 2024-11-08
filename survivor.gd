@@ -45,7 +45,7 @@ func damage(damage: int) -> void:
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(100)
+	damage(10)
 
 func death_state() -> void:
 	if GameData.PlayerDeath:
