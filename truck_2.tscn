@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://doe1spsroxamd"]
+
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="1_jt65j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq6uy"]
+size = Vector2(48.7904, 90.1561)
+
+[node name="Truck2" type="StaticBody2D"]
+light_mask = 3
+visibility_layer = 3
+z_index = 4
+collision_layer = 3
+
+[node name="Truck3" type="CollisionShape2D" parent="."]
+position = Vector2(2.125, 2.625)
+rotation = -0.785398
+shape = SubResource("RectangleShape2D_tq6uy")
+
+[node name="Truck2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(2, 2)
+scale = Vector2(3, 3)
+texture = ExtResource("1_jt65j")
+region_enabled = true
+region_rect = Rect2(306.039, 171.256, 31.8073, 34.776)

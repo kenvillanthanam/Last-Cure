@@ -9,7 +9,5 @@ func _ready() -> void:
 	
 
 func _on_safe_house_collision_area_body_entered(body:Node2D) -> void:
-	print("collided")
 	if body is CharacterBody2D and body.is_in_group("player"):
-		print("Player collided")
 		get_tree().change_scene_to_packed(shop_menu)

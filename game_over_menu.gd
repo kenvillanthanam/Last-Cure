@@ -8,14 +8,13 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-    quit_button.pressed.connect(_on_quit_pressed)
-    play_again_button.pressed.connect(_on_play_again_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
+	play_again_button.pressed.connect(_on_play_again_pressed)
 
 func _on_quit_pressed() -> void:
-    get_tree().quit()
+	get_tree().quit()
 
 func _on_play_again_pressed() -> void:
-    GameData.PlayerDeath = false
-    GameData.PlayerHealth = 100.0
-    get_tree().change_scene_to_file("res://ZombieSurvivor.tscn")
-
+	GameData.PlayerDeath = false
+	GameData.PlayerHealth = 100.0
+	get_tree().change_scene_to_file("res://ZombieSurvivor.tscn")

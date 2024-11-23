@@ -1,0 +1,96 @@
+commit c58af9629eb15c78a5ebe7e8e0053bad8a758175
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Thu Nov 7 22:41:11 2024 -0600
+
+    Adjusted player health, bullet damage, and zombie health for better testing
+
+commit 2ce2e115e8de11bf5fcb003ff2cb527363d6a11f
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Thu Nov 7 22:33:41 2024 -0600
+
+    The Game over Menu works correctly now and the Safe house menu also works properly. All aspects of the game for prototype should be met now, May do further pushes to make small tweaks/debugs small issues.
+
+commit bc9bb5471219379f38ed694aa6cb5bd60820bafe
+Author: yul368 <yul368@usask.ca>
+Date:   Thu Nov 7 21:05:59 2024 -0600
+
+    Implemented score system, added the quit and start buttom to the safehouse menu, but start button still need to debug
+
+commit 40fbc72ffbea6073c5e8f17d4bd5deb8a7f14243
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Thu Nov 7 19:22:22 2024 -0600
+
+    I've put in a lot of experimenting today and a lot of it didnt pay off, There is a safehouse menu now but I cant escape out of it. If the player comes into contact with the safehouse, the menu will automatically open but it will not close. I dont know how to fix that. Additionally, the game over screen does not let the player play again. After these things are finished, we should be done all the work.
+
+commit 092c8b4244e823d39cf9592571112fbc26d2cc69
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Wed Nov 6 19:10:09 2024 -0600
+
+    Pushing any unsaved changes, simple git mistake
+
+commit 5489310a4c745ee3a96a940434497c449bf23cc9
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Wed Nov 6 19:07:44 2024 -0600
+
+    Fixed Most if not all of the collision, also fixed the layering of the health bar so it is over all other items in the game world. The only thing left to do collision wise is implement a shop with a menu when entering the SAFEHOUSE.
+
+commit 201de6a2b333f837ad8faf2e1e64e5195da2bb74
+Merge: ca0fefb 2d8d1fc
+Author: yul368 <yul368@usask.ca>
+Date:   Mon Nov 4 21:10:28 2024 -0600
+
+    Added health bar Moved player health variable into global var GameData.PlayerHealth. Changed damage() name to takedamage() to avoid same name with variable.
+
+commit ca0fefbf7b52c0d0b5f258373ac01cd991655744
+Author: yul368 <yul368@usask.ca>
+Date:   Mon Nov 4 20:30:45 2024 -0600
+
+    Added health bar. Fixed reset screen when player dies, now it is reset to menu screen. Moved player health variable into global var GameData.PlayerHealth. Changed damage() name to takedamage() to avoid same name with variable.
+
+commit 2d8d1fcb92b8cb325c420e71bdb76614782dc9dc
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Mon Nov 4 20:03:01 2024 -0600
+
+    The health system should be fully working. Zombies deal damage to the player correctly and bullets deal damage to zombies correctly. Now we need to sort out collision for all items. I have also implemented a game over screen and added a quit and play again button. The quit button works, the play again button does not. Need to debug further.
+
+commit 6aa99a84faba4e91f02d9542a9791e06b078d87a
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Sun Nov 3 00:46:30 2024 -0600
+
+    small change made to menu script, adding clarifying comments, removed unused functions.
+
+commit 6f4fe93ed594022fcd289cdd8a7d719ab77103ba
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Sun Nov 3 00:42:38 2024 -0600
+
+    I've implmented the simple start menu we wanted. It is fully functional currently. The health system still is troubling me. The health points are not being taken down in the correct way. Will need to look at this further. We are on track to hopefully complete the health system by tomorrow and then fully complete and understand the collisions between all objects on monday.
+
+commit 416b57433afe888e87b946cb45ad5c3019c7f647
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Sat Nov 2 00:27:25 2024 -0600
+
+    Implemented a rudimentary health system. Values are currently set for the bullets to do 5 damage and the zombies to have 30 health. These values should be changed later for balancing. Also set bullet burst to 3 rounds per burst for testing purposes. Will implement zombies doing damage to player tomorrow.
+
+commit 0ed258faaf37fde00fe1e025a4a1ce2cb609d11a
+Author: yul368 <yul368@usask.ca>
+Date:   Thu Oct 31 16:35:05 2024 -0600
+
+    Copied code for the demo as the start point of the project
+
+commit 1feada2f2c9a7eceb0790d83a08ec4946d6145f6
+Author: kenvillanthanam <villanthanamken@gmail.com>
+Date:   Thu Oct 31 15:56:55 2024 -0600
+
+    testing to make sure that git pushes work correctly in this new project
+
+commit a4bbb51163a2ae4db4db00fa92e2fb5eba15c4fa
+Author: yul368 <yul368@usask.ca>
+Date:   Thu Oct 31 15:55:44 2024 -0600
+
+    created a txt file testing gitlab add, merger and push
+
+commit f48b6faed714373c552b635b5453d3a0912222fe
+Author: Ken Villanthanam (ige480) <ige480@mail.usask.ca>
+Date:   Thu Oct 31 15:44:13 2024 -0600
+
+    Initial commit
