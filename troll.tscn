@@ -106,5 +106,5 @@ position = Vector2(12, -3)
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_jcgvc")
 animation = &"TrollMove"
-frame_progress = 0.204962
+frame_progress = 0.985888
 speed_scale = 3.0
