@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-
 var run_speed = 50.0
-var health = 30 # change this value to determine how much health a zombie has. 
+var health = 10 # change this value to determine how much health a zombie has. 
 var damage_giving = false
 
 func _ready() -> void:
@@ -22,11 +21,9 @@ func _physics_process(delta):
 			damage_giving = true
 			queue_free()
 				
-
-
 # Zombie health system. Removes preset health amount from health var. 
 func takedamage(damage: int) -> void:
 	self.health -= damage
 	if health <= 0:
-		GameData.Score += 50
+		GameData.Score += 20
 		self.queue_free()

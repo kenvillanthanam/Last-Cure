@@ -1,0 +1,110 @@
+[gd_scene load_steps=24 format=3 uid="uid://b1ccs3jwaag4k"]
+
+[ext_resource type="Texture2D" uid="uid://dra5qdl2thj2a" path="res://Troll/7_enemies_1_run_000.png" id="1_85myq"]
+[ext_resource type="Script" path="res://troll.gd" id="1_hfq26"]
+[ext_resource type="Texture2D" uid="uid://dprj2boef83mr" path="res://Troll/7_enemies_1_run_001.png" id="2_gptad"]
+[ext_resource type="Texture2D" uid="uid://b6wel2hrne6hn" path="res://Troll/7_enemies_1_run_002.png" id="3_c6j50"]
+[ext_resource type="Texture2D" uid="uid://2hh11bib4ltf" path="res://Troll/7_enemies_1_run_003.png" id="4_yk2tu"]
+[ext_resource type="Texture2D" uid="uid://bd641ad88se2h" path="res://Troll/7_enemies_1_run_004.png" id="5_58kx8"]
+[ext_resource type="Texture2D" uid="uid://c76lcv4viwduj" path="res://Troll/7_enemies_1_run_005.png" id="6_uu5vj"]
+[ext_resource type="Texture2D" uid="uid://cohxtrhw55sic" path="res://Troll/7_enemies_1_run_006.png" id="7_kj0rn"]
+[ext_resource type="Texture2D" uid="uid://bjl5ih1a4up8v" path="res://Troll/7_enemies_1_run_007.png" id="8_kcpwg"]
+[ext_resource type="Texture2D" uid="uid://bl6h5iiqe6xmb" path="res://Troll/7_enemies_1_run_008.png" id="9_wygi8"]
+[ext_resource type="Texture2D" uid="uid://dvovj2k3bxjec" path="res://Troll/7_enemies_1_run_009.png" id="10_pw1c3"]
+[ext_resource type="Texture2D" uid="uid://cbn3fal7dbhyy" path="res://Troll/7_enemies_1_run_010.png" id="11_w2ews"]
+[ext_resource type="Texture2D" uid="uid://ccjydli73e5uw" path="res://Troll/7_enemies_1_run_011.png" id="12_58jmy"]
+[ext_resource type="Texture2D" uid="uid://d04jsjcp8gjvx" path="res://Troll/7_enemies_1_run_012.png" id="13_nlm1b"]
+[ext_resource type="Texture2D" uid="uid://dsqplmdoxbd0b" path="res://Troll/7_enemies_1_run_013.png" id="14_swm6n"]
+[ext_resource type="Texture2D" uid="uid://bt483bfgujdy5" path="res://Troll/7_enemies_1_run_014.png" id="15_03xoh"]
+[ext_resource type="Texture2D" uid="uid://cym0x2j6tpx64" path="res://Troll/7_enemies_1_run_015.png" id="16_7l8mb"]
+[ext_resource type="Texture2D" uid="uid://ckr0nrp0sbfv6" path="res://Troll/7_enemies_1_run_016.png" id="17_jy1wm"]
+[ext_resource type="Texture2D" uid="uid://e1emfxqnirhm" path="res://Troll/7_enemies_1_run_017.png" id="18_wcq6b"]
+[ext_resource type="Texture2D" uid="uid://6fsatu4ggrhx" path="res://Troll/7_enemies_1_run_018.png" id="19_m1b13"]
+[ext_resource type="Texture2D" uid="uid://dyag482b7anyv" path="res://Troll/7_enemies_1_run_019.png" id="20_yvgfv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m31ad"]
+height = 38.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jcgvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_85myq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gptad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_c6j50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yk2tu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_58kx8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uu5vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kj0rn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kcpwg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wygi8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_pw1c3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w2ews")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_58jmy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_nlm1b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_swm6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_03xoh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_7l8mb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jy1wm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_wcq6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_m1b13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_yvgfv")
+}],
+"loop": true,
+"name": &"TrollMove",
+"speed": 5.0
+}]
+
+[node name="troll" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_hfq26")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_m31ad")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(12, -3)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_jcgvc")
+animation = &"TrollMove"
+frame_progress = 0.204962
+speed_scale = 3.0

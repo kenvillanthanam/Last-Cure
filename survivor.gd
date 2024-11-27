@@ -1,9 +1,6 @@
 extends CharacterBody2D
 
-
-const SPEED = 100.0
-
-
+var SPEED = 120.0
 
 @onready var end_state = preload("res://game_over_menu.tscn") as PackedScene
 @onready var shop_menu = preload("res://safe_house_menu.tscn") as PackedScene
@@ -47,7 +44,14 @@ func damage(damage: int) -> void:
 func Zombie_damage() -> void:
 	damage(10)
 
+func Ghoul_damage() -> void:
+	damage(50)
+
+func Troll_damage() -> void:
+	damage(15)
+
 func death_state() -> void:
 	if GameData.PlayerDeath:
 		get_tree().change_scene_to_packed(end_state)
-	
+
+

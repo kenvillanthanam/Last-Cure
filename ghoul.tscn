@@ -1,0 +1,115 @@
+[gd_scene load_steps=25 format=3 uid="uid://3qanelbavqvo"]
+
+[ext_resource type="Script" path="res://ghoul.gd" id="1_m1rcq"]
+[ext_resource type="Texture2D" uid="uid://d3btc8lj4646j" path="res://Ghoul/8_enemies_1_run_000.png" id="2_cjri7"]
+[ext_resource type="Texture2D" uid="uid://45medu1id8qa" path="res://Ghoul/8_enemies_1_run_001.png" id="3_8sbe2"]
+[ext_resource type="Texture2D" uid="uid://bwsyo71ysr8ob" path="res://Ghoul/8_enemies_1_run_002.png" id="4_kchai"]
+[ext_resource type="Texture2D" uid="uid://c732e0rddsecr" path="res://Ghoul/8_enemies_1_run_003.png" id="5_strgq"]
+[ext_resource type="Texture2D" uid="uid://btn2h2vtmi4x6" path="res://Ghoul/8_enemies_1_run_004.png" id="6_6ubr6"]
+[ext_resource type="Texture2D" uid="uid://cg384xyvxp6ji" path="res://Ghoul/8_enemies_1_run_005.png" id="7_h5cue"]
+[ext_resource type="Texture2D" uid="uid://8wxdy6dckf03" path="res://Ghoul/8_enemies_1_run_006.png" id="8_ap7jw"]
+[ext_resource type="Texture2D" uid="uid://ellib4sfvo3h" path="res://Ghoul/8_enemies_1_run_007.png" id="9_ibt4k"]
+[ext_resource type="Texture2D" uid="uid://hgr4vidarjvw" path="res://Ghoul/8_enemies_1_run_008.png" id="10_o3kk8"]
+[ext_resource type="Texture2D" uid="uid://d1roeqssod3sc" path="res://Ghoul/8_enemies_1_run_009.png" id="11_p6deb"]
+[ext_resource type="Texture2D" uid="uid://coyu075ayuyo" path="res://Ghoul/8_enemies_1_run_010.png" id="12_l53ay"]
+[ext_resource type="Texture2D" uid="uid://d1wwdngqw4xhq" path="res://Ghoul/8_enemies_1_run_011.png" id="13_ekll3"]
+[ext_resource type="Texture2D" uid="uid://cpaayvwuo54ok" path="res://Ghoul/8_enemies_1_run_012.png" id="14_4ep43"]
+[ext_resource type="Texture2D" uid="uid://b4kyly8ia0on2" path="res://Ghoul/8_enemies_1_run_013.png" id="15_ggs4k"]
+[ext_resource type="Texture2D" uid="uid://ba7rbjqk6p7no" path="res://Ghoul/8_enemies_1_run_014.png" id="16_08es3"]
+[ext_resource type="Texture2D" uid="uid://8ce8hw2g6g56" path="res://Ghoul/8_enemies_1_run_015.png" id="17_smalo"]
+[ext_resource type="Texture2D" uid="uid://dvys1ghar0354" path="res://Ghoul/8_enemies_1_run_016.png" id="18_pvw3s"]
+[ext_resource type="Texture2D" uid="uid://lqjdk70nyrbc" path="res://Ghoul/8_enemies_1_run_017.png" id="19_3xl1k"]
+[ext_resource type="Texture2D" uid="uid://d3ogu8aqjyor2" path="res://Ghoul/8_enemies_1_run_018.png" id="20_0v4ug"]
+[ext_resource type="Texture2D" uid="uid://c1k70u3e7mtsc" path="res://Ghoul/8_enemies_1_run_019.png" id="21_jn14p"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjmx4"]
+radius = 14.0
+height = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npk1n"]
+atlas = ExtResource("2_cjri7")
+region = Rect2(0, 0, 347, 293)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0xmj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npk1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8sbe2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kchai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_strgq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6ubr6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_h5cue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ap7jw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ibt4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_o3kk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_p6deb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_l53ay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ekll3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4ep43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ggs4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_08es3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_smalo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_pvw3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_3xl1k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_0v4ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_jn14p")
+}],
+"loop": true,
+"name": &"GhoulMove",
+"speed": 5.0
+}]
+
+[node name="Ghoul" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_m1rcq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-9, 0)
+shape = SubResource("CapsuleShape2D_pjmx4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_r0xmj")
+animation = &"GhoulMove"
+frame_progress = 0.355239
+speed_scale = 3.0
