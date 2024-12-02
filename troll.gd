@@ -20,7 +20,7 @@ func _physics_process(delta):
 			damage_giving = true
 			queue_free()
 				
-# Zombie health system. Removes preset health amount from health var. 
+# Troll health system. Removes preset health amount from health var. 
 func takedamage(damage: int) -> void:
 	self.health -= damage
 	if health <= 0:

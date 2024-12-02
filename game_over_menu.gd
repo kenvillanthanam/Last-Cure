@@ -17,4 +17,5 @@ func _on_quit_pressed() -> void:
 func _on_play_again_pressed() -> void:
 	GameData.PlayerDeath = false
 	GameData.PlayerHealth = 100.0
+	GameData.Score = 0.0
 	get_tree().change_scene_to_file("res://ZombieSurvivor.tscn")

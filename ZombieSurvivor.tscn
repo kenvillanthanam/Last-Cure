@@ -92,7 +92,7 @@ script = ExtResource("1_4e4pm")
 [node name="Survivor" type="CharacterBody2D" parent="GameLogic" groups=["player"]]
 z_index = 5
 position = Vector2(577, 326)
-collision_mask = 10
+collision_mask = 6
 script = ExtResource("1_yfnwl")
 
 [node name="CollisionPolygon2D" type="CollisionShape2D" parent="GameLogic/Survivor"]

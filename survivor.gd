@@ -42,13 +42,16 @@ func damage(damage: int) -> void:
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(10)
+	damage(1)
 
 func Ghoul_damage() -> void:
-	damage(50)
+	damage(15)
 
 func Troll_damage() -> void:
-	damage(15)
+	damage(5)
+
+func Boss1_damage() -> void:
+	damage(60)
 
 func death_state() -> void:
 	if GameData.PlayerDeath:
