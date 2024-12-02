@@ -56,5 +56,3 @@ func Boss1_damage() -> void:
 func death_state() -> void:
 	if GameData.PlayerDeath:
 		get_tree().change_scene_to_packed(end_state)
-
-

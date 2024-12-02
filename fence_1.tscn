@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpv4asfbifqe"]
+
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="1_4cviu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq6uy"]
+size = Vector2(148, 37)
+
+[node name="Fence_1" type="StaticBody2D"]
+light_mask = 3
+visibility_layer = 3
+z_index = 4
+collision_layer = 2
+
+[node name="Fence_1 colli box" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_tq6uy")
+
+[node name="Fence_1 sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_4cviu")
+region_enabled = true
+region_rect = Rect2(357.224, 249.951, 50.0007, 13.4894)
