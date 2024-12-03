@@ -8,8 +8,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var mouse_position = get_viewport().get_mouse_position().x
-	if mouse_position > 0:
+	var mouse_position = GameData.PlayerPosition.direction_to(get_global_mouse_position()).x
+	if mouse_position*scale.x > 0:
 		scale.x = scale.x*1
-	elif mouse_position < 0:
+	elif mouse_position*scale.x < 0:
 		scale.x = scale.x*-1
