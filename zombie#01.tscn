@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://qwd2c7sj18s"]
+[gd_scene load_steps=9 format=3 uid="uid://qwd2c7sj18s"]
 
 [ext_resource type="Script" path="res://zombie#01.gd" id="1_guari"]
 [ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="2_wgymy"]
+[ext_resource type="Script" path="res://zombie_anime.gd" id="3_6qb7k"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fxlxk"]
 
@@ -36,6 +37,7 @@ animations = [{
 
 [node name="Zombie#01" type="CharacterBody2D"]
 position = Vector2(-28, -24)
+scale = Vector2(-1, 1)
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_guari")
@@ -43,9 +45,10 @@ script = ExtResource("1_guari")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_fxlxk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="zombie anime" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 position = Vector2(-1, -1)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_wft1a")
 frame_progress = 0.0817278
+script = ExtResource("3_6qb7k")

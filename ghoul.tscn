@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://3qanelbavqvo"]
+[gd_scene load_steps=26 format=3 uid="uid://3qanelbavqvo"]
 
 [ext_resource type="Script" path="res://ghoul.gd" id="1_m1rcq"]
 [ext_resource type="Texture2D" uid="uid://d3btc8lj4646j" path="res://Ghoul/8_enemies_1_run_000.png" id="2_cjri7"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://lqjdk70nyrbc" path="res://Ghoul/8_enemies_1_run_017.png" id="19_3xl1k"]
 [ext_resource type="Texture2D" uid="uid://d3ogu8aqjyor2" path="res://Ghoul/8_enemies_1_run_018.png" id="20_0v4ug"]
 [ext_resource type="Texture2D" uid="uid://c1k70u3e7mtsc" path="res://Ghoul/8_enemies_1_run_019.png" id="21_jn14p"]
+[ext_resource type="Script" path="res://zombie_anime.gd" id="22_g1ljl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjmx4"]
 radius = 14.0
@@ -113,3 +114,4 @@ sprite_frames = SubResource("SpriteFrames_r0xmj")
 animation = &"GhoulMove"
 frame_progress = 0.355239
 speed_scale = 3.0
+script = ExtResource("22_g1ljl")

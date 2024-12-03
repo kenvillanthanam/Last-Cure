@@ -1,7 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://cf8ng6jrprij1"]
+[gd_scene load_steps=18 format=3 uid="uid://cf8ng6jrprij1"]
 
 [ext_resource type="Texture2D" uid="uid://c43mt1bk4cu7k" path="res://demon_slime_FREE_v1.0_288x160_spritesheet.png" id="1_m6kca"]
 [ext_resource type="Script" path="res://boss_#1.gd" id="1_v864j"]
+[ext_resource type="Script" path="res://zombie_anime.gd" id="3_jkm3q"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gdifn"]
 radius = 27.0
@@ -110,7 +111,9 @@ position = Vector2(0, 39)
 shape = SubResource("CapsuleShape2D_gdifn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(-1, 1)
 sprite_frames = SubResource("SpriteFrames_r0bgp")
 animation = &"BOSS_1_MOVEMENT"
 frame_progress = 0.498801
 speed_scale = 2.0
+script = ExtResource("3_jkm3q")

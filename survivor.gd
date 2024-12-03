@@ -26,9 +26,9 @@ func _physics_process(delta: float) -> void:
 
 	if direction:
 		velocity = direction * SPEED
-		$AnimatedSprite2D.play("Move")
+		$"Player animation".play("Move")
 	else:
-		$AnimatedSprite2D.play("Stop")
+		$"Player animation".play("Stop")
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 	move_and_slide()
