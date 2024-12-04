@@ -74,7 +74,7 @@ func damage(damage: int) -> void:
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(91)
+	damage(1)
 
 func Ghoul_damage() -> void:
 	damage(15)

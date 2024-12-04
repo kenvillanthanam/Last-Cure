@@ -1,8 +1,9 @@
-[gd_scene load_steps=25 format=3 uid="uid://b1ccs3jwaag4k"]
+[gd_scene load_steps=29 format=3 uid="uid://b1ccs3jwaag4k"]
 
 [ext_resource type="Texture2D" uid="uid://dra5qdl2thj2a" path="res://Troll/7_enemies_1_run_000.png" id="1_85myq"]
 [ext_resource type="Script" path="res://troll.gd" id="1_hfq26"]
 [ext_resource type="Texture2D" uid="uid://dprj2boef83mr" path="res://Troll/7_enemies_1_run_001.png" id="2_gptad"]
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="2_ujf1j"]
 [ext_resource type="Texture2D" uid="uid://b6wel2hrne6hn" path="res://Troll/7_enemies_1_run_002.png" id="3_c6j50"]
 [ext_resource type="Texture2D" uid="uid://2hh11bib4ltf" path="res://Troll/7_enemies_1_run_003.png" id="4_yk2tu"]
 [ext_resource type="Texture2D" uid="uid://bd641ad88se2h" path="res://Troll/7_enemies_1_run_004.png" id="5_58kx8"]
@@ -26,8 +27,34 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m31ad"]
 height = 38.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uen3c"]
+atlas = ExtResource("2_ujf1j")
+region = Rect2(493, 95, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2ie0"]
+atlas = ExtResource("2_ujf1j")
+region = Rect2(510, 95, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe76s"]
+atlas = ExtResource("2_ujf1j")
+region = Rect2(527, 95, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_jcgvc"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uen3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2ie0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oe76s")
+}],
+"loop": true,
+"name": &"TrollMove",
+"speed": 3.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_85myq")
@@ -90,7 +117,7 @@ animations = [{
 "texture": ExtResource("20_yvgfv")
 }],
 "loop": true,
-"name": &"TrollMove",
+"name": &"archive",
 "speed": 5.0
 }]
 
@@ -103,10 +130,9 @@ script = ExtResource("1_hfq26")
 shape = SubResource("CapsuleShape2D_m31ad")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(12, -3)
-scale = Vector2(0.2, 0.2)
+texture_filter = 1
+scale = Vector2(-2, 2)
 sprite_frames = SubResource("SpriteFrames_jcgvc")
 animation = &"TrollMove"
-frame_progress = 0.985888
 speed_scale = 3.0
 script = ExtResource("22_7hymn")

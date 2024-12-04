@@ -168,7 +168,7 @@ position = Vector2(0, 1)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_jm2e0")
 animation = &"death"
-frame_progress = 0.775736
+frame_progress = 0.226318
 script = ExtResource("7_hjbck")
 
 [node name="Weapon" type="Sprite2D" parent="GameLogic/Survivor/Player animation" node_paths=PackedStringArray("mainNode")]

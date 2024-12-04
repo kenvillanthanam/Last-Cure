@@ -9,5 +9,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var facing = sign(global_position.direction_to(GameData.PlayerPosition).x)
-	if facing != sign(scale.x):
+	if facing == sign(scale.x):
 		scale.x = -scale.x

@@ -24,5 +24,9 @@ func _physics_process(delta):
 func takedamage(damage: int) -> void:
 	self.health -= damage
 	if health <= 0:
+		var newblood = preload("res://blood particle.tscn").instantiate()
+		newblood.global_position = self.global_position
+		get_parent().add_child(newblood)
+		newblood.emitting = true
 		GameData.Score += 40
 		self.queue_free()
