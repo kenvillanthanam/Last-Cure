@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://b1ccs3jwaag4k"]
+[gd_scene load_steps=25 format=3 uid="uid://b1ccs3jwaag4k"]
 
 [ext_resource type="Texture2D" uid="uid://dra5qdl2thj2a" path="res://Troll/7_enemies_1_run_000.png" id="1_85myq"]
 [ext_resource type="Script" path="res://troll.gd" id="1_hfq26"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://e1emfxqnirhm" path="res://Troll/7_enemies_1_run_017.png" id="18_wcq6b"]
 [ext_resource type="Texture2D" uid="uid://6fsatu4ggrhx" path="res://Troll/7_enemies_1_run_018.png" id="19_m1b13"]
 [ext_resource type="Texture2D" uid="uid://dyag482b7anyv" path="res://Troll/7_enemies_1_run_019.png" id="20_yvgfv"]
+[ext_resource type="Script" path="res://zombie_anime.gd" id="22_7hymn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m31ad"]
 height = 38.0
@@ -108,3 +109,4 @@ sprite_frames = SubResource("SpriteFrames_jcgvc")
 animation = &"TrollMove"
 frame_progress = 0.985888
 speed_scale = 3.0
+script = ExtResource("22_7hymn")

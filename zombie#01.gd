@@ -27,6 +27,10 @@ func takedamage(damage: int) -> void:
 	self.health -= damage
 	if health <= 0:
 		GameData.Score += 20
+		var newblood = preload("res://blood particle.tscn").instantiate()
+		newblood.global_position = self.global_position
+		get_parent().add_child(newblood)
+		newblood.emitting = true
 		self.queue_free()
 	
 	

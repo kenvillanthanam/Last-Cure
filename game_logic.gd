@@ -29,11 +29,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# Check player health
-	if GameData.PlayerHealth <= 0:
-		GameData.PlayerHealth = 100.0
-		get_tree().change_scene_to_file("res://main_menu.tscn")
-		return
-
+	#if GameData.PlayerHealth <= 0:
+		#GameData.PlayerHealth = 100.0
+		#get_tree().change_scene_to_file("res://main_menu.tscn")
+		#return
+	
 	# Adjusted spawn rates if boss is spawned
 	if boss_1_spawned:
 		spawn_enemies(delta, reduced_zombie_spawn_rate, reduced_ghoul_spawn_rate, reduced_troll_spawn_rate)

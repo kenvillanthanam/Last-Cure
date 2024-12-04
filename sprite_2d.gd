@@ -16,22 +16,22 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.look_at(get_global_mouse_position())
-	if !shooting and Time.get_unix_time_from_system() >= next_time_to_fire:
-		shooting = true
-		next_time_to_fire = Time.get_unix_time_from_system() + (1.0/fire_rate)
-	if shooting:
-		if burstInterval > 0.1:
-			shoot()
-			burst += 1
-			burstInterval = 0.0
-		else:
-			burstInterval += delta
-	if burst > 2:
-		shooting = false
-		burst = 0
-	pass
-	pass
+	if !GameData.PlayerDeath:
+		self.look_at(get_global_mouse_position())
+		if !shooting and Time.get_unix_time_from_system() >= next_time_to_fire:
+			shooting = true
+			next_time_to_fire = Time.get_unix_time_from_system() + (1.0/fire_rate)
+		if shooting:
+			if burstInterval > 0.1:
+				shoot()
+				burst += 1
+				burstInterval = 0.0
+			else:
+				burstInterval += delta
+		if burst > 2:
+			shooting = false
+			burst = 0
+	
 
 func shoot():
 	var bullet = bulletScene.instantiate()

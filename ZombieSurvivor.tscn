@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dw6o1orut5dal"]
+[gd_scene load_steps=26 format=3 uid="uid://dw6o1orut5dal"]
 
 [ext_resource type="Script" path="res://game_logic.gd" id="1_4e4pm"]
 [ext_resource type="Script" path="res://health_bar.gd" id="1_pxlkt"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://sprite_2d.gd" id="4_gmb1l"]
 [ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="4_n61t3"]
 [ext_resource type="Script" path="res://player_animation.gd" id="7_hjbck"]
+[ext_resource type="Script" path="res://color_rect.gd" id="9_kigat"]
 [ext_resource type="PackedScene" uid="uid://duy1xhevg8a4e" path="res://safehouse.tscn" id="9_mxi8f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0gltp"]
@@ -37,6 +38,38 @@ region = Rect2(527, 209, 16, 16)
 atlas = ExtResource("4_n61t3")
 region = Rect2(493, 190, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gu5e0"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(544, 209, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1321s"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(561, 209, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6e4f4"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(578, 209, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smhh4"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(595, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46puo"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(612, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jc8od"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(629, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nr31"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(646, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erjps"]
+atlas = ExtResource("4_n61t3")
+region = Rect2(663, 152, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_jm2e0"]
 animations = [{
 "frames": [{
@@ -57,6 +90,35 @@ animations = [{
 "loop": false,
 "name": &"Stop",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gu5e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1321s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6e4f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smhh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46puo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jc8od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nr31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erjps")
+}],
+"loop": true,
+"name": &"death",
+"speed": 3.5
 }]
 
 [node name="Node2D" type="Node2D"]
@@ -105,9 +167,8 @@ texture_filter = 1
 position = Vector2(0, 1)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_jm2e0")
-animation = &"Move"
-frame = 1
-frame_progress = 1.0
+animation = &"death"
+frame_progress = 0.775736
 script = ExtResource("7_hjbck")
 
 [node name="Weapon" type="Sprite2D" parent="GameLogic/Survivor/Player animation" node_paths=PackedStringArray("mainNode")]
@@ -122,5 +183,16 @@ script = ExtResource("4_gmb1l")
 mainNode = NodePath("../../../..")
 
 [node name="Camera2D" type="Camera2D" parent="GameLogic/Survivor"]
+
+[node name="ColorRect" type="ColorRect" parent="GameLogic/Survivor/Camera2D"]
+z_index = 10
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.117647)
+script = ExtResource("9_kigat")
 
 [node name="Safehouse" parent="." instance=ExtResource("9_mxi8f")]

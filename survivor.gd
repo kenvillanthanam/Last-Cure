@@ -1,12 +1,16 @@
 extends CharacterBody2D
 
 var SPEED = 120.0
+var flash_flag = false
 
 @onready var end_state = preload("res://game_over_menu.tscn") as PackedScene
 @onready var shop_menu = preload("res://safe_house_menu.tscn") as PackedScene
 
+
+
 func _ready() -> void:
 	GameData.PlayerHealth = 100.0
+	flash_flag = false
 
 func _physics_process(delta: float) -> void:
 	
@@ -23,26 +27,54 @@ func _physics_process(delta: float) -> void:
 		direction += Vector2(0.0,1.0)
 	if Input.is_action_pressed("D"):
 		direction += Vector2(1.0,0.0)
-
-	if direction:
-		velocity = direction * SPEED
-		$"Player animation".play("Move")
-	else:
-		$"Player animation".play("Stop")
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.y = move_toward(velocity.y, 0, SPEED)
-	move_and_slide()
+		
+	if !GameData.PlayerDeath:
+		if direction:
+			velocity = direction * SPEED
+			$"Player animation".play("Move")
+		else:
+			$"Player animation".play("Stop")
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+			velocity.y = move_toward(velocity.y, 0, SPEED)
+		move_and_slide()
+	
+	# screen effect
+	if 0 < GameData.PlayerHealth and GameData.PlayerHealth <= 10:
+		$Camera2D/ColorRect.modulate.a = 1.0
+	elif GameData.PlayerHealth > 10:
+		$Camera2D/ColorRect.modulate.a = 0.0
 
 # Survivor health system. Removes preset health amount from health var. 
 func damage(damage: int) -> void:
 	GameData.PlayerHealth = GameData.PlayerHealth - damage
+	
+	# player hit effect
+	blood_particle()
+	$"Player animation".modulate = Color.RED
+	await get_tree().create_timer(0.1).timeout
+	$"Player animation".modulate = Color.WHITE
+	
+	
 	if GameData.PlayerHealth <= 0:
 		GameData.PlayerDeath = true
+		$"Player animation/Weapon".visible = false
+		if !flash_flag:
+			flash_flag = true
+			$Camera2D/ColorRect.modulate.a = 255.0
+			await get_tree().create_timer(0.05).timeout
+			$Camera2D/ColorRect.modulate.a = 1.0
+			
+		$"Player animation".play("death")
+		
+		for i in range(10):
+			blood_particle()
+			await get_tree().create_timer(0.2).timeout
+			
 		death_state()
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(1)
+	damage(91)
 
 func Ghoul_damage() -> void:
 	damage(15)
@@ -57,3 +89,8 @@ func death_state() -> void:
 	if GameData.PlayerDeath:
 		get_tree().change_scene_to_packed(end_state)
 		
+func blood_particle():
+	var newblood = preload("res://blood particle.tscn").instantiate()
+	newblood.global_position = self.global_position
+	get_parent().add_child(newblood)
+	newblood.emitting = true

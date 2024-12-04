@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c3ea4e1ramdi7"]
+
+[node name="Node2D" type="CPUParticles2D"]
+emitting = false
+amount = 50
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+scale_amount_min = 0.0
+scale_amount_max = 3.0
+color = Color(0.320449, 5.20414e-07, 1.20327e-08, 1)
