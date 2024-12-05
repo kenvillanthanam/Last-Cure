@@ -51,65 +51,66 @@ text = "SAFEHOUSE MENU
 "
 horizontal_alignment = 1
 
-[node name="Options1-3" type="HBoxContainer" parent="MarginContainer"]
+[node name="Options1" type="HBoxContainer" parent="MarginContainer"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Options1-3"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Options1"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_constants/separation = 100
 
-[node name="Seperator" type="Control" parent="MarginContainer/Options1-3/VBoxContainer"]
+[node name="Seperator" type="Control" parent="MarginContainer/Options1/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/Options1-3/VBoxContainer"]
+[node name="health" type="Button" parent="MarginContainer/Options1/VBoxContainer"]
 layout_mode = 2
-text = "OPTION 1 TBD
+text = "Health
 "
 
-[node name="Button2" type="Button" parent="MarginContainer/Options1-3/VBoxContainer"]
+[node name="speed" type="Button" parent="MarginContainer/Options1/VBoxContainer"]
 layout_mode = 2
-text = "OPTION 2 TBD
+text = "Speed
 "
 
-[node name="Button3" type="Button" parent="MarginContainer/Options1-3/VBoxContainer"]
+[node name="fire_rate" type="Button" parent="MarginContainer/Options1/VBoxContainer"]
 layout_mode = 2
-text = "OPTION 3 TBD
+text = "Fire-Rate
 "
 
-[node name="Options4-6" type="HBoxContainer" parent="MarginContainer"]
+[node name="Options2" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
+mouse_filter = 2
 alignment = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Options4-6"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Options2"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_constants/separation = 100
 
-[node name="Seperator" type="Control" parent="MarginContainer/Options4-6/VBoxContainer"]
+[node name="Seperator" type="Control" parent="MarginContainer/Options2/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/Options4-6/VBoxContainer"]
+[node name="bullet_amount" type="Button" parent="MarginContainer/Options2/VBoxContainer"]
 layout_mode = 2
-text = "OPTION 4 TBD
+text = "Bullet-Amount
 "
 
-[node name="Button2" type="Button" parent="MarginContainer/Options4-6/VBoxContainer"]
+[node name="bullet_damage" type="Button" parent="MarginContainer/Options2/VBoxContainer"]
 layout_mode = 2
-text = "OPTION 5 TBD
+text = "Bullet-Damage
 "
 
-[node name="Button3" type="Button" parent="MarginContainer/Options4-6/VBoxContainer"]
+[node name="heal_on_kill" type="Button" parent="MarginContainer/Options2/VBoxContainer"]
 layout_mode = 2
-text = "OPTION 6 TBD
-"
+text = "Heal-On-Kill"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
+mouse_filter = 2
 alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
@@ -131,3 +132,10 @@ custom_minimum_size = Vector2(120, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "QUIT"
+
+[connection signal="button_down" from="MarginContainer/Options1/VBoxContainer/health" to="." method="_on_health_button_down"]
+[connection signal="button_down" from="MarginContainer/Options1/VBoxContainer/speed" to="." method="_on_speed_button_down"]
+[connection signal="button_down" from="MarginContainer/Options1/VBoxContainer/fire_rate" to="." method="_on_fire_rate_button_down"]
+[connection signal="button_down" from="MarginContainer/Options2/VBoxContainer/bullet_amount" to="." method="_on_bullet_amount_button_down"]
+[connection signal="button_down" from="MarginContainer/Options2/VBoxContainer/bullet_damage" to="." method="_on_bullet_damage_button_down"]
+[connection signal="button_down" from="MarginContainer/Options2/VBoxContainer/heal_on_kill" to="." method="_on_heal_on_kill_button_down"]
