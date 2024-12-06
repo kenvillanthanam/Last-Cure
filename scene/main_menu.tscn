@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://h54uegwcek8s"]
+[gd_scene load_steps=5 format=3 uid="uid://h54uegwcek8s"]
 
 [ext_resource type="Script" path="res://script/main_menu.gd" id="1_62lbf"]
 [ext_resource type="Texture2D" uid="uid://ju4uqockna07" path="res://Picture1.png" id="1_pbmjt"]
 [ext_resource type="AudioStream" uid="uid://b1wl4pnork2n1" path="res://sound/menu.mp3" id="3_e1mbn"]
+[ext_resource type="Script" path="res://script/highest_score.gd" id="4_ahtgt"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -49,3 +50,15 @@ text = "QUIT"
 stream = ExtResource("3_e1mbn")
 autoplay = true
 parameters/looping = true
+
+[node name="Highest Score" type="Label" parent="."]
+offset_left = 660.0
+offset_top = 380.0
+offset_right = 766.0
+offset_bottom = 403.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Highest Score:
+0"
+script = ExtResource("4_ahtgt")

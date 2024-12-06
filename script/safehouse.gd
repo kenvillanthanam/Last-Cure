@@ -16,5 +16,4 @@ func _on_safe_house_collision_area_body_entered(body:Node2D) -> void:
 		await get_tree().create_timer(1.5).timeout
 		$"door open".play()
 		await get_tree().create_timer(1.5).timeout
-		GameData.Score = 0.0
 		get_tree().change_scene_to_packed(shop_menu)

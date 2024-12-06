@@ -13,9 +13,9 @@
 [ext_resource type="AudioStream" uid="uid://xvf0fxx8xxr1" path="res://sound/death_part1.mp3" id="9_gvxok"]
 [ext_resource type="Script" path="res://script/color_rect.gd" id="9_kigat"]
 [ext_resource type="PackedScene" uid="uid://duy1xhevg8a4e" path="res://scene/safehouse.tscn" id="9_mxi8f"]
-[ext_resource type="Script" path="res://script/balance.gd" id="11_7wfll"]
 [ext_resource type="Script" path="res://script/tutorial.gd" id="11_443hc"]
 [ext_resource type="AudioStream" uid="uid://drf7qrxxtabw0" path="res://sound/battle.mp3" id="13_11mhs"]
+[ext_resource type="Script" path="res://script/current_balance.gd" id="14_x1gwb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0gltp"]
 texture = ExtResource("4_n61t3")
@@ -225,14 +225,14 @@ offset_bottom = 27.0
 text = "Score:"
 script = ExtResource("2_llxyv")
 
-[node name="Balance" type="Label" parent="UI"]
+[node name="CurrentBalance" type="Label" parent="UI"]
 z_index = 3
 offset_left = 1013.0
 offset_top = 23.0
 offset_right = 1079.0
 offset_bottom = 46.0
 text = "Balance:"
-script = ExtResource("11_7wfll")
+script = ExtResource("14_x1gwb")
 
 [node name="Tutorial" type="Label" parent="UI"]
 offset_left = 918.0
