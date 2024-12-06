@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var SPEED = 120.0
+var SPEED = GameData.PlayerSpeed
 var flash_flag = false
 
 @onready var end_state = preload("res://game_over_menu.tscn") as PackedScene
@@ -9,7 +9,6 @@ var flash_flag = false
 
 
 func _ready() -> void:
-	GameData.PlayerHealth = 100.0
 	flash_flag = false
 
 func _physics_process(delta: float) -> void:
@@ -47,6 +46,7 @@ func _physics_process(delta: float) -> void:
 # Survivor health system. Removes preset health amount from health var. 
 func damage(damage: int) -> void:
 	GameData.PlayerHealth = GameData.PlayerHealth - damage
+	print(GameData.PlayerHealth)
 	
 	# player hit effect
 	blood_particle()
@@ -74,13 +74,13 @@ func damage(damage: int) -> void:
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(1)
+	damage(25)
 
 func Ghoul_damage() -> void:
-	damage(15)
+	damage(25)
 
 func Troll_damage() -> void:
-	damage(5)
+	damage(25)
 
 func Boss1_damage() -> void:
 	damage(60)
@@ -94,3 +94,5 @@ func blood_particle():
 	newblood.global_position = self.global_position
 	get_parent().add_child(newblood)
 	newblood.emitting = true
+
+	

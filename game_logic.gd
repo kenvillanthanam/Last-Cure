@@ -24,15 +24,8 @@ var reduced_zombie_spawn_rate : float = 1.4
 var reduced_ghoul_spawn_rate : float = 3.0
 var reduced_troll_spawn_rate : float = 4.0
 
-func _ready() -> void:
-	pass
 
 func _process(delta: float) -> void:
-	# Check player health
-	#if GameData.PlayerHealth <= 0:
-		#GameData.PlayerHealth = 100.0
-		#get_tree().change_scene_to_file("res://main_menu.tscn")
-		#return
 	
 	# Adjusted spawn rates if boss is spawned
 	if boss_1_spawned:

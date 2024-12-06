@@ -67,17 +67,19 @@ layout_mode = 2
 
 [node name="health" type="Button" parent="MarginContainer/Options1/VBoxContainer"]
 layout_mode = 2
-text = "Health
+text = "Increase Health 20%
+500 pts
 "
 
 [node name="speed" type="Button" parent="MarginContainer/Options1/VBoxContainer"]
 layout_mode = 2
-text = "Speed
-"
+text = "Increase Speed 20%
+500 pts"
 
 [node name="fire_rate" type="Button" parent="MarginContainer/Options1/VBoxContainer"]
 layout_mode = 2
-text = "Fire-Rate
+text = "Increase Fire-Rate
+750 pts
 "
 
 [node name="Options2" type="HBoxContainer" parent="MarginContainer"]
@@ -96,17 +98,19 @@ layout_mode = 2
 
 [node name="bullet_amount" type="Button" parent="MarginContainer/Options2/VBoxContainer"]
 layout_mode = 2
-text = "Bullet-Amount
+text = "Increase Bullet Count
+850 pts
 "
 
 [node name="bullet_damage" type="Button" parent="MarginContainer/Options2/VBoxContainer"]
 layout_mode = 2
-text = "Bullet-Damage
-"
+text = "Increase Bullet Damage
+400 pts"
 
 [node name="heal_on_kill" type="Button" parent="MarginContainer/Options2/VBoxContainer"]
 layout_mode = 2
-text = "Heal-On-Kill"
+text = "Heal Player Character
+850 pts"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2

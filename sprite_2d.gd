@@ -4,10 +4,10 @@ extends Sprite2D
 @export var mainNode : Node2D
 
 var shooting = false
-var fire_rate: float = 0.5
+var fire_rate = GameData.Fire_Rate
 var next_time_to_fire : float = 0.0
-var burst = 0
 var burstInterval = 0.0
+var burst = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 				burstInterval = 0.0
 			else:
 				burstInterval += delta
-		if burst > 2:
+		if burst > GameData.Burst: # CHANGE THIS VALUE FOR MORE BULLETS. BULLET_COUNT = BurstNumber - 1
 			shooting = false
 			burst = 0
 	

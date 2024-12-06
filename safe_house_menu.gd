@@ -32,20 +32,63 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 	
 func _on_health_button_down() -> void:
-	GameData.PlayerHealth = GameData.PlayerHealth * 1.50
-	print("HEALED")
+	if GameData.Score >= 5:
+		GameData.Score -= 500
+		GameData.PlayerHealth *= 1.20
+		print("HEALED")
+		print(GameData.PlayerHealth)
+		get_tree().change_scene_to_file("res://purchased_menu.tscn")
+	else:
+		get_tree().change_scene_to_file("res://youre_broke.tscn")
+		print("too broke for health")
 
 func _on_speed_button_down() -> void:
-	print("SPEED")
+	if GameData.Score >= 500:
+		GameData.Score -= 500
+		GameData.PlayerSpeed *= 1.2
+		GameData.BulletSpeed *= 1.2
+		print(GameData.PlayerSpeed)
+		print("SPEED")
+	else:
+		get_tree().change_scene_to_file("res://youre_broke.tscn")
+		print("too broke for speed")
 
 func _on_fire_rate_button_down() -> void:
-	print("FIRE-RATE")
+	if GameData.Score >= 750:
+		GameData.Score -= 750
+		GameData.Fire_Rate *= 1.2
+		print(GameData.Fire_Rate + 1)
+		print("FIRE-RATE")
+	else:
+		get_tree().change_scene_to_file("res://youre_broke.tscn")
+		print("too broke for fire rate")
 	
 func _on_bullet_amount_button_down() -> void:
-	print("BULLET-AMOUNT")
+	if GameData.Score >= 850:
+		GameData.Score -= 850
+		GameData.Burst += 1
+		print(GameData.Burst)
+		print("BULLET-AMOUNT")
+	else:
+		get_tree().change_scene_to_file("res://youre_broke.tscn")
+		print("too broke bullet amount")
 
 func _on_bullet_damage_button_down() -> void:
-	print("BULLET-DAMAGE")
+	if GameData.Score >= 400:
+		GameData.Score -= 400
+		GameData.BulletDamage *= 1.15
+		print(GameData.BulletDamage)
+		print("BULLET-DAMAGE")
+	else:
+		get_tree().change_scene_to_file("res://youre_broke.tscn")
+		print("too broke for bullet damage")
 	
 func _on_heal_on_kill_button_down() -> void:
-	print("HEAL-ON-KILL")
+	if GameData.Score >= 850:
+		GameData.Score -= 850
+		GameData.PlayerHealth += 100
+		print(GameData.PlayerHealth)
+		print("HEAL-ON-KILL")
+	else:
+		get_tree().change_scene_to_file("res://youre_broke.tscn")
+		print("too broke to heal")

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-var run_speed = 70
-var health = 450 # change this value to determine how much health an enemy has. 
+var run_speed = GameData.PlayerSpeed
+var health = GameData.BulletDamage * 25 # change this value to determine how much health an enemy has. 
 var damage_giving = false
 
 func _ready() -> void:
@@ -26,3 +26,5 @@ func takedamage(damage: int) -> void:
 	if health <= 0:
 		GameData.Score += 500
 		self.queue_free()
+
+
