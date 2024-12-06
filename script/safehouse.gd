@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-@onready var shop_menu = preload("res://safe_house_menu.tscn") as PackedScene
+@onready var shop_menu = preload("res://scene/safe_house_menu.tscn") as PackedScene
 
 
 # Called when the node enters the scene tree for the first time.

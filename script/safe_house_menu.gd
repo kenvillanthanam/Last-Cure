@@ -10,7 +10,7 @@ extends Control
 @onready var bullet_damage_button = $MarginContainer4/Options2/VBoxContainer/bullet_damage as Button
 @onready var heal_on_kill_button = $MarginContainer4/Options2/VBoxContainer/heal_on_kill as Button
 
-@onready var start_state = preload("res://ZombieSurvivor.tscn") as PackedScene
+@onready var start_state = preload("res://scene/ZombieSurvivor.tscn") as PackedScene
 
 func _ready() -> void:
 	
@@ -25,11 +25,11 @@ func _ready() -> void:
 	
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://ZombieSurvivor.tscn")
+	get_tree().change_scene_to_file("res://scene/ZombieSurvivor.tscn")
 
 func _on_quit_pressed() -> void:
 	print("Quitted")
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	get_tree().change_scene_to_file("res://scene/main_menu.tscn")
 	
 func _on_health_button_down() -> void:
 	if GameData.Balance >= 500:

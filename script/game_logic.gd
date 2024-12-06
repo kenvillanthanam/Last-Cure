@@ -1,10 +1,10 @@
 extends Node
 
 # Preloaded enemy scenes
-var zombie_scene = preload("res://zombie#01.tscn")
-var ghoul_scene = preload("res://ghoul.tscn")
-var troll_scene = preload("res://troll.tscn")
-var boss1_scene = preload("res://boss_#1.tscn")
+var zombie_scene = preload("res://scene/zombie#01.tscn")
+var ghoul_scene = preload("res://scene/ghoul.tscn")
+var troll_scene = preload("res://scene/troll.tscn")
+var boss1_scene = preload("res://scene/boss_#1.tscn")
 
 # Spawn control variables
 var boss_1_spawned = false

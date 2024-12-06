@@ -3,8 +3,8 @@ extends CharacterBody2D
 var SPEED = GameData.PlayerSpeed
 var flash_flag = false
 
-@onready var end_state = preload("res://game_over_menu.tscn") as PackedScene
-@onready var shop_menu = preload("res://safe_house_menu.tscn") as PackedScene
+@onready var end_state = preload("res://scene/game_over_menu.tscn") as PackedScene
+@onready var shop_menu = preload("res://scene/safe_house_menu.tscn") as PackedScene
 
 
 
@@ -91,7 +91,7 @@ func death_state() -> void:
 		get_tree().change_scene_to_packed(end_state)
 		
 func blood_particle():
-	var newblood = preload("res://blood particle.tscn").instantiate()
+	var newblood = preload("res://scene/blood particle.tscn").instantiate()
 	newblood.global_position = self.global_position
 	get_parent().add_child(newblood)
 	newblood.emitting = true

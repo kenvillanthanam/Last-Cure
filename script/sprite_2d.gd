@@ -1,6 +1,6 @@
 extends Sprite2D
 
-@export var bulletScene = preload("res://bullet.tscn")
+@export var bulletScene = preload("res://scene/bullet.tscn")
 @export var mainNode : Node2D
 
 var shooting = false

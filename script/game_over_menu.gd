@@ -4,7 +4,7 @@ extends Control
 
 @onready var quit_button = $QUIT as Button
 @onready var play_again_button = $PLAY as Button
-@onready var start_state = preload("res://ZombieSurvivor.tscn") as PackedScene
+@onready var start_state = preload("res://scene/ZombieSurvivor.tscn") as PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,5 +25,5 @@ func _on_play_again_pressed() -> void:
 	GameData.Fire_Rate = 0.5
 	GameData.Balance = 0
 	
-	get_tree().change_scene_to_file("res://ZombieSurvivor.tscn")
+	get_tree().change_scene_to_file("res://scene/ZombieSurvivor.tscn")
 	

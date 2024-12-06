@@ -32,7 +32,7 @@ func _physics_process(delta):
 # Ghoul health system. Removes preset health amount from health var. 
 func takedamage(damage: int) -> void:
 	self.health -= damage
-	var newblood = preload("res://blood particle.tscn").instantiate()
+	var newblood = preload("res://scene/blood particle.tscn").instantiate()
 	newblood.global_position = self.global_position
 	get_parent().add_child(newblood)
 	newblood.emitting = true

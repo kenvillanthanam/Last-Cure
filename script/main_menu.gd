@@ -4,7 +4,7 @@ extends Control
 
 @onready var start_button = $PLAY as Button
 @onready var end_button = $QUIT as Button
-@onready var start_state = preload("res://ZombieSurvivor.tscn") as PackedScene
+@onready var start_state = preload("res://scene/ZombieSurvivor.tscn") as PackedScene
 
 
 

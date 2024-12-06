@@ -37,22 +37,22 @@ func place_obstacle(pos):
 	match randi_range(0,6):
 		0:
 			if timer > GameData.SafehouseSpawnTime:
-				newObstacle = preload("res://safehouse.tscn").instantiate()
+				newObstacle = preload("res://scene/safehouse.tscn").instantiate()
 				timer = 0.0
 			else:
-				newObstacle = preload("res://truck.tscn").instantiate() # for placement
+				newObstacle = preload("res://scene/truck.tscn").instantiate() # for placement
 			
 		1:
-			newObstacle = preload("res://truck.tscn").instantiate()
+			newObstacle = preload("res://scene/truck.tscn").instantiate()
 		2:  
-			newObstacle = preload("res://truck_2.tscn").instantiate()
+			newObstacle = preload("res://scene/truck_2.tscn").instantiate()
 		3:
-			newObstacle = preload("res://fence_1.tscn").instantiate()
+			newObstacle = preload("res://scene/fence_1.tscn").instantiate()
 		4:
-			newObstacle = preload("res://fence_2.tscn").instantiate()
+			newObstacle = preload("res://scene/fence_2.tscn").instantiate()
 		5:
-			newObstacle = preload("res://car_wreck.tscn").instantiate()
+			newObstacle = preload("res://scene/car_wreck.tscn").instantiate()
 		6:
-			newObstacle = preload("res://car_wreck_2.tscn").instantiate()
+			newObstacle = preload("res://scene/car_wreck_2.tscn").instantiate()
 	newObstacle.position = pos
 	self.get_parent().add_child(newObstacle)
