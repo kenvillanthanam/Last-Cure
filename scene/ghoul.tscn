@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://3qanelbavqvo"]
+
+[ext_resource type="Script" path="res://script/ghoul.gd" id="1_m1rcq"]
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="2_2dxnj"]
+[ext_resource type="Script" path="res://script/zombie_anime.gd" id="22_g1ljl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjmx4"]
+radius = 14.0
+height = 32.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uv7xh"]
+atlas = ExtResource("2_2dxnj")
+region = Rect2(493, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djilo"]
+atlas = ExtResource("2_2dxnj")
+region = Rect2(510, 152, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp3wk"]
+atlas = ExtResource("2_2dxnj")
+region = Rect2(527, 152, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0xmj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uv7xh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djilo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lp3wk")
+}],
+"loop": true,
+"name": &"GhoulMove",
+"speed": 3.0
+}]
+
+[node name="Ghoul" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_m1rcq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_pjmx4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(-2, 2)
+sprite_frames = SubResource("SpriteFrames_r0xmj")
+animation = &"GhoulMove"
+speed_scale = 3.0
+script = ExtResource("22_g1ljl")

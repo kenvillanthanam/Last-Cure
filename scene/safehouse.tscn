@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://duy1xhevg8a4e"]
+
+[ext_resource type="Script" path="res://script/safehouse.gd" id="1_5q7ny"]
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="2_x8obc"]
+[ext_resource type="AudioStream" uid="uid://dl414nhqc36li" path="res://sound/unlock.mp3" id="3_44xqg"]
+[ext_resource type="AudioStream" uid="uid://ce5ts0rmk60mg" path="res://sound/opening-metal-door-98518.mp3" id="4_u3xyx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgcy7"]
+size = Vector2(342, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4ekc"]
+size = Vector2(360, 210)
+
+[node name="Safehouse" type="StaticBody2D"]
+z_index = 3
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_5q7ny")
+
+[node name="Obstacle colli box" type="CollisionShape2D" parent="."]
+position = Vector2(-3, 1)
+shape = SubResource("RectangleShape2D_bgcy7")
+
+[node name="SafeHouseCollisionArea" type="Area2D" parent="."]
+position = Vector2(0, 1)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Entrance colli box" type="CollisionShape2D" parent="SafeHouseCollisionArea"]
+position = Vector2(-5, -2)
+shape = SubResource("RectangleShape2D_v4ekc")
+
+[node name="SAFEHOUSE_SPRITE" type="Sprite2D" parent="SafeHouseCollisionArea"]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("2_x8obc")
+region_enabled = true
+region_rect = Rect2(239.951, 56.9952, 92.0678, 54.0426)
+
+[node name="Enter countdown" type="Label" parent="."]
+offset_left = -101.0
+offset_top = 109.0
+offset_right = 71.0
+offset_bottom = 132.0
+text = "Unlocking the entrance..."
+
+[node name="unlcok" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_44xqg")
+
+[node name="door open" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_u3xyx")
+
+[connection signal="body_entered" from="SafeHouseCollisionArea" to="." method="_on_safe_house_collision_area_body_entered"]

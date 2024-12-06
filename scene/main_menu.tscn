@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://h54uegwcek8s"]
+
+[ext_resource type="Script" path="res://script/main_menu.gd" id="1_62lbf"]
+[ext_resource type="Texture2D" uid="uid://ju4uqockna07" path="res://Picture1.png" id="1_pbmjt"]
+[ext_resource type="AudioStream" uid="uid://b1wl4pnork2n1" path="res://sound/menu.mp3" id="3_e1mbn"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_62lbf")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_pbmjt")
+expand_mode = 1
+
+[node name="PLAY" type="Button" parent="."]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+offset_left = 516.0
+offset_top = 380.0
+offset_right = 636.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 30
+text = "PLAY"
+
+[node name="QUIT" type="Button" parent="."]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+offset_left = 516.0
+offset_top = 470.0
+offset_right = 636.0
+offset_bottom = 530.0
+theme_override_font_sizes/font_size = 30
+text = "QUIT"
+
+[node name="Menu BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_e1mbn")
+autoplay = true
+parameters/looping = true

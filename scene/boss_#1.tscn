@@ -1,0 +1,119 @@
+[gd_scene load_steps=18 format=3 uid="uid://cf8ng6jrprij1"]
+
+[ext_resource type="Texture2D" uid="uid://c43mt1bk4cu7k" path="res://demon_slime_FREE_v1.0_288x160_spritesheet.png" id="1_m6kca"]
+[ext_resource type="Script" path="res://script/boss_#1.gd" id="1_v864j"]
+[ext_resource type="Script" path="res://script/zombie_anime.gd" id="3_jkm3q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gdifn"]
+radius = 27.0
+height = 74.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10eaw"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(0, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oceod"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(288, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmbep"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(576, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jwh7"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(864, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0ukl"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(1152, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1edc"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(1440, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0dte"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(1728, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6hei"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(2016, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c83ok"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(2304, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpoaj"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(2592, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5diy"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(2880, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl45l"]
+atlas = ExtResource("1_m6kca")
+region = Rect2(3168, 160, 288, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0bgp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10eaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oceod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmbep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jwh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0ukl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1edc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0dte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6hei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c83ok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpoaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5diy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl45l")
+}],
+"loop": true,
+"name": &"BOSS_1_MOVEMENT",
+"speed": 5.0
+}]
+
+[node name="Boss #1" type="CharacterBody2D"]
+scale = Vector2(1.5, 1.5)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_v864j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 39)
+shape = SubResource("CapsuleShape2D_gdifn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(-1, 1)
+sprite_frames = SubResource("SpriteFrames_r0bgp")
+animation = &"BOSS_1_MOVEMENT"
+frame_progress = 0.498801
+speed_scale = 2.0
+script = ExtResource("3_jkm3q")

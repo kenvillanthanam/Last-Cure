@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://qwd2c7sj18s"]
+
+[ext_resource type="Script" path="res://script/zombie#01.gd" id="1_guari"]
+[ext_resource type="Texture2D" uid="uid://co8lwyoatf3ju" path="res://Zombie Apocalypse Tileset Reference.png" id="2_wgymy"]
+[ext_resource type="Script" path="res://script/zombie_anime.gd" id="3_6qb7k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fxlxk"]
+radius = 8.0
+height = 26.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l86o3"]
+atlas = ExtResource("2_wgymy")
+region = Rect2(595, 133, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7207"]
+atlas = ExtResource("2_wgymy")
+region = Rect2(612, 133, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udjrd"]
+atlas = ExtResource("2_wgymy")
+region = Rect2(629, 133, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wft1a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l86o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7207")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udjrd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Zombie#01" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_guari")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_fxlxk")
+
+[node name="zombie anime" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_wft1a")
+frame_progress = 0.950199
+script = ExtResource("3_6qb7k")

@@ -1,0 +1,80 @@
+[gd_scene load_steps=6 format=3 uid="uid://2y618q0q21rc"]
+
+[ext_resource type="Texture2D" uid="uid://dbuxb14vrfe0e" path="res://EndScreen.png" id="1_2ysoo"]
+[ext_resource type="Script" path="res://script/game_over_menu.gd" id="1_trq6l"]
+[ext_resource type="Script" path="res://script/scoreboard.gd" id="3_td5cd"]
+[ext_resource type="AudioStream" uid="uid://di8yksd8vlesx" path="res://sound/death_part2.mp3" id="4_o4028"]
+
+[sub_resource type="SystemFont" id="SystemFont_sijgc"]
+font_names = PackedStringArray("Impact")
+subpixel_positioning = 0
+
+[node name="Game Over Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_trq6l")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2ysoo")
+expand_mode = 1
+
+[node name="PLAY" type="Button" parent="."]
+custom_minimum_size = Vector2(120, 70)
+layout_mode = 0
+offset_left = 491.0
+offset_top = 380.0
+offset_right = 661.0
+offset_bottom = 450.0
+theme_override_font_sizes/font_size = 30
+text = "NEW GAME"
+
+[node name="QUIT" type="Button" parent="."]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 0
+offset_left = 491.0
+offset_top = 470.0
+offset_right = 661.0
+offset_bottom = 540.0
+theme_override_font_sizes/font_size = 30
+text = "QUIT"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_left = 12.0
+offset_top = 162.0
+offset_right = 1140.0
+offset_bottom = 246.0
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = SubResource("SystemFont_sijgc")
+theme_override_font_sizes/font_size = 68
+text = "GAME OVER!"
+horizontal_alignment = 1
+
+[node name="Scoreboard" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 280.0
+offset_right = 1140.0
+offset_bottom = 364.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_sijgc")
+theme_override_font_sizes/font_size = 40
+text = "Your highest score: "
+horizontal_alignment = 1
+script = ExtResource("3_td5cd")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_o4028")
+autoplay = true
+parameters/looping = true

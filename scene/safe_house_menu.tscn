@@ -1,0 +1,189 @@
+[gd_scene load_steps=7 format=3 uid="uid://bobnxfm8fd7j0"]
+
+[ext_resource type="Script" path="res://script/safe_house_menu.gd" id="1_82m0n"]
+[ext_resource type="FontFile" uid="uid://dyymcce12b3vg" path="res://GraffitiVandals.ttf" id="2_aswdx"]
+[ext_resource type="Texture2D" uid="uid://c45jxrnbpac6d" path="res://apoc2_sprite.png" id="3_gs6pm"]
+[ext_resource type="Script" path="res://script/balance.gd" id="4_g1u26"]
+[ext_resource type="AudioStream" uid="uid://6q4unyskw7fk" path="res://sound/safehouse.mp3" id="5_s5qm4"]
+[ext_resource type="AudioStream" uid="uid://o6fnyvbhhyqf" path="res://sound/buy.mp3" id="6_j4mm5"]
+
+[node name="SafeHouseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_82m0n")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.475098, 0.362868, 0.218218, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 392.0
+offset_right = 1092.0
+offset_bottom = 530.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PLAY" type="Button" parent="MarginContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "LEAVE THE SHELTER"
+
+[node name="QUIT" type="Button" parent="MarginContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "QUIT TO MENU"
+
+[node name="MarginContainer3" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 210.0
+offset_right = 425.0
+offset_bottom = 530.0
+
+[node name="Options1" type="HBoxContainer" parent="MarginContainer3"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3/Options1"]
+custom_minimum_size = Vector2(214, 0)
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="health" type="Button" parent="MarginContainer3/Options1/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Healing 20%
+500 pts
+"
+
+[node name="speed" type="Button" parent="MarginContainer3/Options1/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Move Speed +20%
+500 pts"
+
+[node name="fire_rate" type="Button" parent="MarginContainer3/Options1/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Increase Fire-Rate
+750 pts
+"
+
+[node name="MarginContainer4" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 210.0
+offset_right = 744.0
+offset_bottom = 530.0
+
+[node name="Options2" type="HBoxContainer" parent="MarginContainer4"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer4/Options2"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="bullet_amount" type="Button" parent="MarginContainer4/Options2/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Burst Bullets +1
+850 pts
+"
+
+[node name="bullet_damage" type="Button" parent="MarginContainer4/Options2/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Increase Bullet Damage
+400 pts"
+
+[node name="heal_on_kill" type="Button" parent="MarginContainer4/Options2/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Heal At Killing
+850 pts"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+offset_left = 299.0
+offset_top = 50.0
+offset_right = 853.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 56
+text = "SAFEHOUSE SHOP
+"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 813.0
+offset_top = 154.0
+offset_right = 1123.0
+offset_bottom = 243.0
+rotation = 0.261799
+theme_override_colors/font_color = Color(0.564706, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_aswdx")
+theme_override_font_sizes/font_size = 40
+text = "You are safe
+               for now"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(102, 484)
+scale = Vector2(5, 5)
+texture = ExtResource("3_gs6pm")
+
+[node name="Balance" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 335.0
+offset_right = 891.0
+offset_bottom = 358.0
+theme_override_font_sizes/font_size = 30
+text = "Balance:"
+script = ExtResource("4_g1u26")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_s5qm4")
+autoplay = true
+parameters/looping = true
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 212.0
+offset_right = 1088.0
+offset_bottom = 267.0
+rotation = 0.261799
+theme_override_colors/font_color = Color(0.564706, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "..."
+
+[node name="buy_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_j4mm5")
+
+[connection signal="button_down" from="MarginContainer3/Options1/VBoxContainer/health" to="." method="_on_health_button_down"]
+[connection signal="button_down" from="MarginContainer3/Options1/VBoxContainer/speed" to="." method="_on_speed_button_down"]
+[connection signal="button_down" from="MarginContainer3/Options1/VBoxContainer/fire_rate" to="." method="_on_fire_rate_button_down"]
+[connection signal="button_down" from="MarginContainer4/Options2/VBoxContainer/bullet_amount" to="." method="_on_bullet_amount_button_down"]
+[connection signal="button_down" from="MarginContainer4/Options2/VBoxContainer/bullet_damage" to="." method="_on_bullet_damage_button_down"]
+[connection signal="button_down" from="MarginContainer4/Options2/VBoxContainer/heal_on_kill" to="." method="_on_heal_on_kill_button_down"]
