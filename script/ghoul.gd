@@ -16,13 +16,16 @@ func _physics_process(delta):
 		queue_free()
 	velocity = Vector2.ZERO
 	velocity = position.direction_to(GameData.PlayerPosition) * run_speed
-	move_and_slide()
-	for i in range(get_slide_collision_count()): # changed to search in the range of get_slide_collision_count()
-		var collision = get_slide_collision(i)
+	if !damage_giving:
+		move_and_slide()
+	var collision = get_last_slide_collision()
+	if collision != null:
 		if collision.get_collider().name == "Survivor" and !damage_giving:
 			collision.get_collider().Ghoul_damage()
 			damage_giving = true
-			queue_free()
+			await get_tree().create_timer(1).timeout
+			damage_giving = false
+
 				
 # Ghoul health system. Removes preset health amount from health var. 
 func takedamage(damage: int) -> void:

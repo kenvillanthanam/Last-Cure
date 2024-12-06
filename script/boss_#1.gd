@@ -1,13 +1,9 @@
 extends CharacterBody2D
 
-<<<<<<< HEAD:boss_#1.gd
-var run_speed = GameData.PlayerSpeed
-var health = GameData.BulletDamage * 25 # change this value to determine how much health an enemy has. 
-=======
 var life_time = 60.0
 var run_speed = 70
 var health = 450 # change this value to determine how much health an enemy has. 
->>>>>>> e9b9284 (Added SFX, BGM. Refined animations, menu trees, and UI. Added balance system. Added safehouse entering delay. Added tutorial. Optimized performance. Reorgnized project folder. Tested and debugged the game):script/boss_#1.gd
+
 var damage_giving = false
 
 func _ready() -> void:
@@ -21,13 +17,16 @@ func _physics_process(delta):
 		queue_free()
 	velocity = Vector2.ZERO
 	velocity = position.direction_to(GameData.PlayerPosition) * run_speed
-	move_and_slide()
-	for i in range(get_slide_collision_count()): # changed to search in the range of get_slide_collision_count()
-		var collision = get_slide_collision(i)
+	if !damage_giving:
+		move_and_slide()
+	var collision = get_last_slide_collision()
+	if collision != null:
 		if collision.get_collider().name == "Survivor" and !damage_giving:
 			collision.get_collider().Boss1_damage()
 			damage_giving = true
-			queue_free()
+			await get_tree().create_timer(2).timeout
+			damage_giving = false
+
 				
 # Ghoul health system. Removes preset health amount from health var. 
 func takedamage(damage: int) -> void:

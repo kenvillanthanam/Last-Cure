@@ -152,24 +152,26 @@ texture_filter = 1
 position = Vector2(0, 1)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_jm2e0")
-animation = &"death"
-frame_progress = 0.226318
+animation = &"Stop"
 script = ExtResource("7_hjbck")
 
 [node name="Weapon" type="Sprite2D" parent="GameLogic/Survivor/Player animation" node_paths=PackedStringArray("mainNode")]
 z_index = 3
 texture_filter = 1
-position = Vector2(5.59999, 2)
+position = Vector2(1.59999, 1.2)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("4_n61t3")
 region_enabled = true
-region_rect = Rect2(16, 132, 18, 18)
+region_rect = Rect2(1, 132, 32, 18)
 script = ExtResource("4_gmb1l")
 mainNode = NodePath("../../../..")
 
 [node name="fire_sound" type="AudioStreamPlayer" parent="GameLogic/Survivor/Player animation/Weapon"]
 stream = ExtResource("7_32aja")
 pitch_scale = 1.32
+
+[node name="barrel" type="Node2D" parent="GameLogic/Survivor/Player animation/Weapon"]
+position = Vector2(15, -0.5)
 
 [node name="Camera2D" type="Camera2D" parent="GameLogic/Survivor"]
 

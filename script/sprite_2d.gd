@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 func shoot():
 	$fire_sound.play()
 	var bullet = bulletScene.instantiate()
-	bullet.global_position = GameData.PlayerPosition
+	bullet.global_position = $barrel.global_position
 	bullet.bullet_direction = (global_position - get_global_mouse_position()).normalized()
 	mainNode.add_child(bullet)
 	pass

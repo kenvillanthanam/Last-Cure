@@ -75,13 +75,13 @@ func damage(damage: int) -> void:
 		self.queue_free()
 
 func Zombie_damage() -> void:
-	damage(25)
+	damage(5)
 
 func Ghoul_damage() -> void:
 	damage(25)
 
 func Troll_damage() -> void:
-	damage(25)
+	damage(30)
 
 func Boss1_damage() -> void:
 	damage(60)

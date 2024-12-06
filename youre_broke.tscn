@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3 uid="uid://ca7lmjwofu3wx"]
+
+[sub_resource type="GDScript" id="GDScript_mygbd"]
+script/source = "extends Control
+
+@onready var return_button = $\"MarginContainer/HBoxContainer/VBoxContainer/Return Button\" as Button
+@onready var playAgain_button = $MarginContainer/HBoxContainer/VBoxContainer/Button as Button
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	return_button.button_down.connect(_on_return_button_button_down)
+	playAgain_button.button_down.connect(_on_button_button_down)
+func _on_return_button_button_down() -> void:
+	get_tree().change_scene_to_file(\"res://safe_house_menu.tscn\")
+
+
+func _on_button_button_down() -> void:
+	get_tree().change_scene_to_file(\"res://ZombieSurvivor.tscn\")
+"
+
+[sub_resource type="SystemFont" id="SystemFont_v88bx"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[node name="Youre Broke" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_mygbd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.380946, 0.223661, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Title" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Seperator" type="Control" parent="MarginContainer/Title"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Title"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_v88bx")
+theme_override_font_sizes/font_size = 45
+text = "YOU'RE TOO BROKE DAWG
+TRY AGAIN"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(20, 200)
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 270)
+layout_mode = 2
+
+[node name="Seperator" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="Return Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "BUY SOMETHING ELSE"
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RETURN TO GAME"
+
+[connection signal="button_down" from="MarginContainer/HBoxContainer/VBoxContainer/Return Button" to="." method="_on_return_button_button_down"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_button_down"]

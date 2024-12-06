@@ -18,13 +18,14 @@ func _physics_process(delta):
 	velocity = Vector2.ZERO
 	velocity = position.direction_to(GameData.PlayerPosition) * run_speed
 	move_and_slide()
-	for i in range(get_slide_collision_count()): # changed to search in the range of get_slide_collision_count()
-		var collision = get_slide_collision(i)
+	var collision = get_last_slide_collision()
+	if collision != null:
 		if collision.get_collider().name == "Survivor" and !damage_giving:
 			collision.get_collider().Zombie_damage()
 			damage_giving = true
-			queue_free()
-				
+			await get_tree().create_timer(0.5).timeout
+			damage_giving = false
+
 # Zombie health system. Removes preset health amount from health var. 
 func takedamage(damage: int) -> void:
 	self.health -= damage

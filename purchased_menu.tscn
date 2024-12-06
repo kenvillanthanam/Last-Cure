@@ -1,0 +1,98 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnfn2yaa6fukh"]
+
+[sub_resource type="GDScript" id="GDScript_qutow"]
+script/source = "extends Control
+
+@onready var buy_more_button =$\"MarginContainer/HBoxContainer/VBoxContainer/BUY MORE\" as Button
+@onready var play_game_button =$\"MarginContainer/HBoxContainer/VBoxContainer/PLAY GAME\" as Button
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	buy_more_button.button_down.connect(_on_buy_more_button_down)
+	play_game_button.button_down.connect(_on_play_game_button_down)
+
+
+
+func _on_buy_more_button_down() -> void:
+	print(\"presed\")
+	get_tree().change_scene_to_file(\"res://safe_house_menu.tscn\")
+
+
+func _on_play_game_button_down() -> void:
+	get_tree().change_scene_to_file(\"res://ZombieSurvivor.tscn\")
+"
+
+[sub_resource type="SystemFont" id="SystemFont_uw6h5"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[node name="PurchasedMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_qutow")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101329, 0.390187, 0.788747, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Seperator" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(45, 200)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_uw6h5")
+theme_override_font_sizes/font_size = 55
+text = "COPPED
+"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "You're Cooking Now"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Seperator" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="BUY MORE" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "BUY MORE"
+
+[node name="PLAY GAME" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "PLAY GAME"
+
+[connection signal="button_down" from="MarginContainer/HBoxContainer/VBoxContainer/BUY MORE" to="." method="_on_buy_more_button_down"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/VBoxContainer/PLAY GAME" to="." method="_on_play_game_button_down"]

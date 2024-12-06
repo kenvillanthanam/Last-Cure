@@ -46,6 +46,7 @@ script = ExtResource("1_6ce0f")
 shape = SubResource("CapsuleShape2D_fxlxk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 3.14159
 sprite_frames = SubResource("SpriteFrames_r6mfc")
 frame = 2
 frame_progress = 1.0

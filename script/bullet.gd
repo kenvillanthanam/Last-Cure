@@ -9,6 +9,7 @@ var damage = GameData.BulletDamage # change this value to determine how much dam
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("default")
+	rotation = bullet_direction.angle()
 
 func _process(delta: float) -> void:
 	position -= bullet_direction * SPEED * delta
