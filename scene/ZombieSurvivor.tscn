@@ -235,21 +235,24 @@ text = "Balance:"
 script = ExtResource("14_x1gwb")
 
 [node name="Tutorial" type="Label" parent="UI"]
-offset_left = 918.0
-offset_top = 77.0
-offset_right = 1127.0
-offset_bottom = 230.0
+offset_left = 935.0
+offset_top = 74.0
+offset_right = 1144.0
+offset_bottom = 305.0
 text = "                   Tutorial
 Use W, A, S, D to move
 Use mouse to aim
 
+
+
 Enter a safehouse
-to heal and upgeade, but
-your score will be cleared"
+to heal and upgeade, but if 
+you do, your score 
+will be cleared"
 script = ExtResource("11_443hc")
 
 [node name="Tutorial safehouse" type="Sprite2D" parent="UI/Tutorial"]
-position = Vector2(187, 106)
+position = Vector2(153, 119)
 texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(240.006, 56.6726, 92.4053, 54.1026)

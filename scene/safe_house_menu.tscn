@@ -69,8 +69,8 @@ theme_override_constants/separation = 70
 [node name="health" type="Button" parent="MarginContainer3/Options1/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "Healing 20%
-500 pts
+text = "Healing 20 Points
+300 pts
 "
 
 [node name="speed" type="Button" parent="MarginContainer3/Options1/VBoxContainer"]
@@ -119,7 +119,7 @@ text = "Increase Bullet Damage
 [node name="heal_on_kill" type="Button" parent="MarginContainer4/Options2/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "Heal At Killing
+text = "Heal 100 Points
 850 pts"
 
 [node name="Title" type="Label" parent="."]

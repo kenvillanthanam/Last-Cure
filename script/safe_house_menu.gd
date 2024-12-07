@@ -33,8 +33,8 @@ func _on_quit_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/main_menu.tscn")
 	
 func _on_health_button_down() -> void:
-	if GameData.Balance >= 500:
-		GameData.Balance -= 500
+	if GameData.Balance >= 300:
+		GameData.Balance -= 300
 		GameData.PlayerHealth += 20
 		$buy_sfx.play()
 	else:

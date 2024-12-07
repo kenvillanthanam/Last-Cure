@@ -52,6 +52,7 @@ autoplay = true
 parameters/looping = true
 
 [node name="Highest Score" type="Label" parent="."]
+layout_mode = 0
 offset_left = 660.0
 offset_top = 380.0
 offset_right = 766.0
