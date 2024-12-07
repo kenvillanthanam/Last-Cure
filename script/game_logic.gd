@@ -1,5 +1,8 @@
 extends Node
 
+@onready var quit_button = $"Survivor/Camera2D/Quit Button" as Button
+@onready var resume_button = $"Survivor/Camera2D/Resume Button" as Button
+
 # Preloaded enemy scenes
 var zombie_scene = preload("res://scene/zombie#01.tscn")
 var ghoul_scene = preload("res://scene/ghoul.tscn")
@@ -24,9 +27,18 @@ var reduced_zombie_spawn_rate : float = 1.4
 var reduced_ghoul_spawn_rate : float = 3.0
 var reduced_troll_spawn_rate : float = 4.0
 
+func _ready() -> void:
+	GameData.Score = 0.0
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	resume_button.hide()
+	quit_button.hide()
+	
 
 func _process(delta: float) -> void:
-	
+	if Input.is_action_pressed("Escape"):
+		get_tree().paused = true
+		resume_button.show()
+		quit_button.show()
 	# Adjusted spawn rates if boss is spawned
 	if boss_1_spawned:
 		spawn_enemies(delta, reduced_zombie_spawn_rate, reduced_ghoul_spawn_rate, reduced_troll_spawn_rate)
@@ -82,3 +94,16 @@ func boss_spawn() -> void:
 	var boss_instance = boss1_scene.instantiate()
 	add_child(boss_instance)
 	print("Boss spawn check ")
+
+
+func _on_quit_button_pressed() -> void:
+	quit_button.hide()
+	resume_button.hide()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scene/main_menu.tscn")
+
+
+func _on_resume_button_pressed() -> void:
+	quit_button.hide()
+	resume_button.hide()
+	get_tree().paused = false

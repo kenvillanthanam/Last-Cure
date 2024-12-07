@@ -128,12 +128,14 @@ animations = [{
 }]
 
 [node name="Node2D" type="Node2D"]
+process_mode = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_set = SubResource("TileSet_xbbe1")
 script = ExtResource("2_iyeuk")
 
 [node name="GameLogic" type="Node" parent="."]
+process_mode = 1
 script = ExtResource("1_4e4pm")
 
 [node name="Survivor" type="CharacterBody2D" parent="GameLogic" groups=["player"]]
@@ -185,6 +187,38 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.117647)
 script = ExtResource("9_kigat")
+
+[node name="Resume Button" type="Button" parent="GameLogic/Survivor/Camera2D"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = 85.0
+offset_right = 88.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Resume Game"
+
+[node name="Quit Button" type="Button" parent="GameLogic/Survivor/Camera2D"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = 140.0
+offset_right = 88.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit to Menu"
 
 [node name="ZombieBite" type="AudioStreamPlayer" parent="GameLogic/Survivor"]
 stream = ExtResource("8_1ljmu")
@@ -242,9 +276,7 @@ offset_bottom = 305.0
 text = "                   Tutorial
 Use W, A, S, D to move
 Use mouse to aim
-
-
-
+Press ESC to pause game
 Enter a safehouse
 to heal and upgeade, but if 
 you do, your score 
@@ -252,7 +284,8 @@ will be cleared"
 script = ExtResource("11_443hc")
 
 [node name="Tutorial safehouse" type="Sprite2D" parent="UI/Tutorial"]
-position = Vector2(153, 119)
+position = Vector2(169, 117)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_n61t3")
 region_enabled = true
 region_rect = Rect2(240.006, 56.6726, 92.4053, 54.1026)
@@ -263,3 +296,6 @@ stream = ExtResource("13_11mhs")
 volume_db = -10.0
 autoplay = true
 parameters/looping = true
+
+[connection signal="pressed" from="GameLogic/Survivor/Camera2D/Resume Button" to="GameLogic" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="GameLogic/Survivor/Camera2D/Quit Button" to="GameLogic" method="_on_quit_button_pressed"]
