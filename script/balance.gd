@@ -10,4 +10,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	text = "Score: %d\nHighest Score: %d\nBalance: $%d" %[GameData.Score,GameData.HighestScore,GameData.Balance]
+	text = "Balance: $%d" %GameData.Balance

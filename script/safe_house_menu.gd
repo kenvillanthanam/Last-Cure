@@ -29,6 +29,7 @@ func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/ZombieSurvivor.tscn")
 
 func _on_quit_pressed() -> void:
+	GameData.Score = 0.0
 	print("Quitted")
 	get_tree().change_scene_to_file("res://scene/main_menu.tscn")
 	

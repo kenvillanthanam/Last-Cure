@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bobnxfm8fd7j0"]
+[gd_scene load_steps=8 format=3 uid="uid://bobnxfm8fd7j0"]
 
 [ext_resource type="Script" path="res://script/safe_house_menu.gd" id="1_82m0n"]
 [ext_resource type="FontFile" uid="uid://dyymcce12b3vg" path="res://GraffitiVandals.ttf" id="2_aswdx"]
 [ext_resource type="Texture2D" uid="uid://c45jxrnbpac6d" path="res://apoc2_sprite.png" id="3_gs6pm"]
+[ext_resource type="Script" path="res://scene/safehouse_score.gd" id="4_57wy2"]
 [ext_resource type="Script" path="res://script/balance.gd" id="4_g1u26"]
 [ext_resource type="AudioStream" uid="uid://6q4unyskw7fk" path="res://sound/safehouse.mp3" id="5_s5qm4"]
 [ext_resource type="AudioStream" uid="uid://o6fnyvbhhyqf" path="res://sound/buy.mp3" id="6_j4mm5"]
@@ -146,26 +147,6 @@ theme_override_font_sizes/font_size = 40
 text = "You are safe
                for now"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(102, 484)
-scale = Vector2(5, 5)
-texture = ExtResource("3_gs6pm")
-
-[node name="Balance" type="Label" parent="."]
-layout_mode = 0
-offset_left = 770.0
-offset_top = 235.0
-offset_right = 892.0
-offset_bottom = 277.0
-theme_override_font_sizes/font_size = 24
-script = ExtResource("4_g1u26")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_s5qm4")
-autoplay = true
-parameters/looping = true
-
 [node name="Label2" type="Label" parent="."]
 layout_mode = 0
 offset_left = 1071.0
@@ -176,6 +157,35 @@ rotation = 0.261799
 theme_override_colors/font_color = Color(0.564706, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "..."
+
+[node name="Balance" type="Label" parent="."]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 310.0
+offset_right = 892.0
+offset_bottom = 344.0
+theme_override_font_sizes/font_size = 24
+script = ExtResource("4_g1u26")
+
+[node name="safehouse score" type="Label" parent="."]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 235.0
+offset_right = 913.0
+offset_bottom = 269.0
+theme_override_font_sizes/font_size = 24
+script = ExtResource("4_57wy2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(102, 484)
+scale = Vector2(5, 5)
+texture = ExtResource("3_gs6pm")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_s5qm4")
+autoplay = true
+parameters/looping = true
 
 [node name="buy_sfx" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_j4mm5")
